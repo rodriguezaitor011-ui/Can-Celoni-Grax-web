@@ -1,0 +1,211 @@
+import type { IconName } from "./components/Icons";
+
+/**
+ * Contingut editable del projecte.
+ * Els marcadors [PENDENT: ...] indiquen informació que cal substituir.
+ * No hi ha dades de vol, noms propis ni especificacions tècniques inventades.
+ */
+
+// Afegiu aquí el correu real, per exemple: "equip@exemple.cat".
+// Si queda buit, la web mostra un marcador i no crea cap enllaç mailto.
+export const contactEmail = "";
+
+export const navItems = [
+  { id: "inici", label: "Inici" },
+  { id: "cansat", label: "Què és un CanSat" },
+  { id: "missio", label: "Missió" },
+  { id: "equip", label: "Equip" },
+  { id: "disseny", label: "Disseny" },
+  { id: "resultats", label: "Resultats" },
+  { id: "galeria", label: "Galeria" },
+  { id: "contacte", label: "Contacte" },
+] as const;
+
+export const researchSources = [
+  {
+    label: "ESA Education · CanSat 2026–2027",
+    url: "https://education.esa.int/cansat_2026-2027_challenge_your_students_to_build_a_can-sized_satellite/",
+  },
+  {
+    label: "ESERO Espanya · Desafiament CanSat",
+    url: "https://esero.es/desafios/cansat/",
+  },
+  {
+    label: "ESA Education · Missions primària i secundària",
+    url: "https://education.esa.int/choose_your_mission/",
+  },
+] as const;
+
+export const canSatSteps = [
+  {
+    number: "01",
+    title: "Dissenyar i integrar",
+    text: "Sensors, alimentació i comunicacions s’organitzen en un volum molt reduït.",
+  },
+  {
+    number: "02",
+    title: "Enlairar i alliberar",
+    text: "En el format de l’ESA, un coet pot elevar-lo fins aproximadament 1 km; també es pot alliberar des d’un dron, una plataforma o un globus captiu.",
+  },
+  {
+    number: "03",
+    title: "Mesurar durant el descens",
+    text: "El CanSat recull dades i duu a terme la missió mentre baixa de manera controlada.",
+  },
+  {
+    number: "04",
+    title: "Recuperar i analitzar",
+    text: "Després de l’aterratge, l’equip recupera el dispositiu, analitza les dades i en treu conclusions.",
+  },
+] as const;
+
+export type MissionVariable = {
+  icon: IconName;
+  title: string;
+  description: string;
+};
+
+export const missionVariables: MissionVariable[] = [
+  {
+    icon: "thermometer",
+    title: "Temperatura",
+    description: "Temperatura de l’aire durant la missió.",
+  },
+  {
+    icon: "pressure",
+    title: "Pressió",
+    description: "Pressió atmosfèrica registrada pel CanSat.",
+  },
+  {
+    icon: "altitude",
+    title: "Altitud",
+    description: "Alçada durant el recorregut. [PENDENT: explicar com s’obté].",
+  },
+  {
+    icon: "location",
+    title: "Ubicació",
+    description: "Posició del CanSat. [PENDENT: detallar el sistema utilitzat].",
+  },
+];
+
+export const teamMembers = [
+  {
+    number: "01",
+    name: "[PENDENT: NOM I COGNOMS]",
+    role: "[PENDENT: ROL DINS L’EQUIP]",
+    bio: "Afegiu aquí una breu presentació de l’integrant i la seva tasca en el projecte.",
+  },
+  {
+    number: "02",
+    name: "[PENDENT: NOM I COGNOMS]",
+    role: "[PENDENT: ROL DINS L’EQUIP]",
+    bio: "Afegiu aquí una breu presentació de l’integrant i la seva tasca en el projecte.",
+  },
+  {
+    number: "03",
+    name: "[PENDENT: NOM I COGNOMS]",
+    role: "[PENDENT: ROL DINS L’EQUIP]",
+    bio: "Afegiu aquí una breu presentació de l’integrant i la seva tasca en el projecte.",
+  },
+  {
+    number: "04",
+    name: "[PENDENT: NOM I COGNOMS]",
+    role: "[PENDENT: ROL DINS L’EQUIP]",
+    bio: "Afegiu aquí una breu presentació de l’integrant i la seva tasca en el projecte.",
+  },
+] as const;
+
+export type DesignSystem = {
+  icon: IconName;
+  title: string;
+  text: string;
+};
+
+export const designSystems: DesignSystem[] = [
+  {
+    icon: "structure",
+    title: "Estructura i protecció",
+    text: "[PENDENT: materials, dimensions, distribució interna i sistema de protecció].",
+  },
+  {
+    icon: "chip",
+    title: "Electrònica i sensors",
+    text: "[PENDENT: microcontrolador, sensors, connexions i programari].",
+  },
+  {
+    icon: "energy",
+    title: "Energia i comunicacions",
+    text: "[PENDENT: alimentació, autonomia, antena i sistema de comunicació].",
+  },
+  {
+    icon: "parachute",
+    title: "Descens i recuperació",
+    text: "[PENDENT: sistema d’aterratge, proves i mètode de recuperació].",
+  },
+];
+
+export const pendingResults = [
+  {
+    title: "Dades de vol",
+    text: "S’afegiran quan hi hagi dades reals verificades.",
+  },
+  {
+    title: "Gràfiques i anàlisi",
+    text: "Espai reservat per visualitzar i interpretar les mesures.",
+  },
+  {
+    title: "Conclusions",
+    text: "Reservat per explicar els aprenentatges i els resultats de la missió.",
+  },
+] as const;
+
+export type GalleryItem = {
+  category: string;
+  title: string;
+  src: string | null;
+  alt: string;
+  featured?: boolean;
+};
+
+// Per afegir una foto: deseu-la a public/images i indiqueu src: "/images/nom.jpg".
+// Escriviu sempre un text alternatiu descriptiu a alt.
+export const galleryItems: GalleryItem[] = [
+  {
+    category: "Equip",
+    title: "[PENDENT: FOTO DE L’EQUIP]",
+    src: null,
+    alt: "",
+    featured: true,
+  },
+  {
+    category: "Disseny",
+    title: "[PENDENT: IMATGE DEL DISSENY]",
+    src: null,
+    alt: "",
+  },
+  {
+    category: "Procés",
+    title: "[PENDENT: FOTO DEL MUNTATGE]",
+    src: null,
+    alt: "",
+  },
+  {
+    category: "Proves",
+    title: "[PENDENT: FOTO DE LES PROVES]",
+    src: null,
+    alt: "",
+  },
+  {
+    category: "Llançament",
+    title: "[PENDENT: FOTO DEL LLANÇAMENT]",
+    src: null,
+    alt: "",
+    featured: true,
+  },
+  {
+    category: "Missió",
+    title: "[PENDENT: FOTO DE LA RECUPERACIÓ]",
+    src: null,
+    alt: "",
+  },
+];

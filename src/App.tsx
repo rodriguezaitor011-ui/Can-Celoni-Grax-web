@@ -1,0 +1,464 @@
+import { useEffect, useState } from "react";
+import { CanSatVisual } from "./components/CanSatVisual";
+import { Header } from "./components/Header";
+import { Icon } from "./components/Icons";
+import { SectionHeading } from "./components/SectionHeading";
+import {
+  canSatSteps,
+  contactEmail,
+  designSystems,
+  galleryItems,
+  missionVariables,
+  navItems,
+  pendingResults,
+  researchSources,
+  teamMembers,
+} from "./content";
+
+function useSectionTracking() {
+  const [activeSection, setActiveSection] = useState("inici");
+
+  useEffect(() => {
+    const sections = navItems
+      .map(({ id }) => document.getElementById(id))
+      .filter((section): section is HTMLElement => Boolean(section));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) setActiveSection(visible[0].target.id);
+      },
+      { rootMargin: "-15% 0px -65%", threshold: [0, 0.1, 0.25] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  return activeSection;
+}
+
+function useRevealAnimations() {
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      elements.forEach((element) => element.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px" },
+    );
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+}
+
+function App() {
+  const activeSection = useSectionTracking();
+  useRevealAnimations();
+  const hasContactEmail = contactEmail.trim().length > 0;
+
+  return (
+    <>
+      <a className="skip-link" href="#contingut">Salta al contingut principal</a>
+      <Header activeSection={activeSection} />
+
+      <main id="contingut">
+        <section className="hero" id="inici" aria-labelledby="hero-title">
+          <div className="hero-grid-pattern" aria-hidden="true" />
+          <div className="hero-glow" aria-hidden="true" />
+          <div className="container hero-layout">
+            <div className="hero-copy" data-reveal>
+              <p className="hero-eyebrow">
+                <span className="status-dot" aria-hidden="true" />
+                Projecte CanSat · Ciència a escala
+              </p>
+              <h1 id="hero-title">
+                <span>canceloni</span><span className="hero-name-accent">.grax</span>
+              </h1>
+              <p className="hero-lead">
+                Un petit satèl·lit.<br />
+                <strong>Una gran oportunitat per experimentar.</strong>
+              </p>
+              <p className="hero-description">
+                Ciència, tecnologia i treball en equip per explorar una missió a escala de llauna i transformar cada mesura en aprenentatge.
+              </p>
+              <div className="hero-actions">
+                <a className="button button--primary" href="#missio">
+                  Explora la missió
+                  <Icon name="arrow" size={19} />
+                </a>
+                <a className="button button--ghost" href="#equip">
+                  Coneix l’equip
+                </a>
+              </div>
+              <dl className="hero-facts" aria-label="Resum del projecte">
+                <div>
+                  <dt>Format</dt>
+                  <dd>Escala de llauna</dd>
+                </div>
+                <div>
+                  <dt>El nostre CanSat</dt>
+                  <dd>4 variables</dd>
+                </div>
+                <div>
+                  <dt>Resultats</dt>
+                  <dd><span className="pending-dot" aria-hidden="true" /> Pendents</dd>
+                </div>
+              </dl>
+            </div>
+            <div className="hero-art" data-reveal>
+              <CanSatVisual />
+            </div>
+          </div>
+          <a className="scroll-cue" href="#cansat">
+            <span>Descobreix el projecte</span>
+            <Icon name="arrowDown" size={18} />
+          </a>
+        </section>
+
+        <section className="section section--paper cansat-section" id="cansat" aria-labelledby="cansat-title">
+          <div className="container">
+            <SectionHeading
+              id="cansat-title"
+              number="01"
+              eyebrow="Context general · Fonts ESA i ESERO"
+              title={<>Un satèl·lit simulat.<br />Una experiència real.</>}
+              description="Una porta d’entrada pràctica a la ciència i l’enginyeria espacial, amb una missió completa dins del volum i la forma d’una llauna de refresc."
+            />
+
+            <div className="cansat-intro">
+              <article className="definition-card" data-reveal>
+                <div className="definition-card__top">
+                  <span className="tag">Definició</span>
+                  <span className="mono">CAN + SATÈL·LIT</span>
+                </div>
+                <p className="definition-card__statement">
+                  No cal anar a l’òrbita per pensar com un equip espacial.
+                </p>
+                <p>
+                  Un CanSat reprodueix els sistemes essencials d’un satèl·lit —energia, sensors i comunicacions— en un format molt petit. L’equip s’encarrega del disseny, la integració, les proves i l’anàlisi de la missió.
+                </p>
+                <dl className="definition-list">
+                  <div><dt>Mida</dt><dd>Volum i forma d’una llauna</dd></div>
+                  <div><dt>Entorn</dt><dd>Descens atmosfèric, no orbital</dd></div>
+                  <div><dt>Finalitat</dt><dd>Experimentar i aprendre</dd></div>
+                </dl>
+              </article>
+
+              <div className="cansat-steps" data-reveal>
+                {canSatSteps.map((step) => (
+                  <article className="process-step" key={step.number}>
+                    <span className="process-step__number">{step.number}</span>
+                    <div>
+                      <h3>{step.title}</h3>
+                      <p>{step.text}</p>
+                    </div>
+                  </article>
+                ))}
+                <p className="context-note">
+                  L’altitud i el procediment exactes depenen de la convocatòria i de l’organització de cada llançament.
+                </p>
+              </div>
+            </div>
+
+            <div className="mission-types" data-reveal>
+              <div className="mission-types__intro">
+                <Icon name="flask" size={28} />
+                <p className="eyebrow">En el projecte educatiu de l’ESA</p>
+                <h3>Dues missions,<br />un mateix descens.</h3>
+              </div>
+              <article>
+                <span className="tag tag--dark">Primària · Obligatòria</span>
+                <h4>Mesurar i comunicar</h4>
+                <p>Mesurar la temperatura i la pressió de l’aire i transmetre les dades per ràdio com a mínim una vegada per segon durant el descens.</p>
+              </article>
+              <article>
+                <span className="tag">Secundària · Oberta</span>
+                <h4>Proposar un experiment</h4>
+                <p>Cada equip defineix una missió pròpia amb valor científic, tecnològic o innovador: noves mesures, una demostració tècnica o una altra idea viable.</p>
+              </article>
+            </div>
+
+            <aside className="sources" aria-label="Fonts de la informació general" data-reveal>
+              <div>
+                <span className="sources__label">Fonts contrastades</span>
+                <span className="sources__date">Consulta · 10.12.2026</span>
+              </div>
+              <ul>
+                {researchSources.map((source) => (
+                  <li key={source.url}>
+                    <a href={source.url} target="_blank" rel="noreferrer">
+                      {source.label}
+                      <Icon name="external" size={15} />
+                      <span className="sr-only"> (s’obre en una finestra nova)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section className="section section--night mission-section" id="missio" aria-labelledby="missio-title">
+          <div className="mission-decoration" aria-hidden="true">04</div>
+          <div className="container">
+            <SectionHeading
+              id="missio-title"
+              number="02"
+              eyebrow="El nostre projecte · Dades confirmades"
+              title={<>Quatre variables.<br /><span className="text-accent">Una missió per concretar.</span></>}
+              description="De moment, el nostre CanSat recull temperatura, pressió, altitud i ubicació. Aquestes són les dades confirmades del projecte; la resta d’objectius encara s’han de definir."
+            />
+
+            <div className="variables-grid">
+              {missionVariables.map((variable, index) => (
+                <article className="variable-card" key={variable.title} data-reveal>
+                  <div className="variable-card__top">
+                    <span className="variable-icon"><Icon name={variable.icon} size={29} /></span>
+                    <span className="mono">{String(index + 1).padStart(2, "0")} / 04</span>
+                  </div>
+                  <h3>{variable.title}</h3>
+                  <p>{variable.description}</p>
+                  <span className="variable-card__line" aria-hidden="true" />
+                </article>
+              ))}
+            </div>
+
+            <div className="mission-pending" data-reveal>
+              <div className="mission-pending__status">
+                <Icon name="clock" size={25} />
+                <span>Objectius de missió</span>
+                <strong>Pendent de definició</strong>
+              </div>
+              <div className="mission-pending__content">
+                <p className="placeholder-text">[PENDENT: OBJECTIUS CIENTÍFICS I TECNOLÒGICS]</p>
+                <p>Aquest espai explicarà què volem investigar, quina utilitat tenen les mesures i com avaluarem la missió.</p>
+              </div>
+              <div className="mission-pending__details">
+                <span>Missió secundària <strong>Pendent</strong></span>
+                <span>Calendari i llançament <strong>Pendent</strong></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section section--paper team-section" id="equip" aria-labelledby="equip-title">
+          <div className="container">
+            <SectionHeading
+              id="equip-title"
+              number="03"
+              eyebrow="El nostre projecte · Equip"
+              title={<>Les persones darrere<br />de cada petit gran pas.</>}
+              description="Aquest espai presentarà qui som i com repartim les tasques. Les targetes següents són provisionals i no representen una composició confirmada de l’equip."
+            />
+
+            <div className="provisional-notice" data-reveal>
+              <Icon name="plus" size={18} />
+              Informació pendent · Substituïu les targetes pels integrants reals, els seus rols i una breu descripció.
+            </div>
+
+            <div className="team-grid">
+              {teamMembers.map((member) => (
+                <article className="member-card" key={member.number} data-reveal>
+                  <div className="member-card__portrait" aria-hidden="true">
+                    <span>{member.number}</span>
+                    <svg viewBox="0 0 180 140">
+                      <circle cx="90" cy="56" r="25" />
+                      <path d="M45 137c2-33 19-51 45-51s43 18 45 51" />
+                    </svg>
+                    <span className="member-card__photo-label">Espai per a una foto</span>
+                  </div>
+                  <div className="member-card__body">
+                    <p className="member-card__role">{member.role}</p>
+                    <h3>{member.name}</h3>
+                    <p>{member.bio}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section section--mist design-section" id="disseny" aria-labelledby="disseny-title">
+          <div className="container">
+            <SectionHeading
+              id="disseny-title"
+              number="04"
+              eyebrow="El nostre projecte · Disseny"
+              title={<>Enginyeria,<br />peça a peça.</>}
+              description="Una guia de contingut per explicar el prototip quan el disseny estigui documentat. Les categories no descriuen encara cap solució tècnica confirmada."
+            />
+
+            <div className="design-layout">
+              <figure className="design-image-placeholder" data-reveal>
+                <div className="placeholder-crosshair" aria-hidden="true">
+                  <span /><span />
+                  <div className="design-placeholder__shape"><Icon name="structure" size={58} /></div>
+                </div>
+                <div className="design-image-placeholder__label">
+                  <span className="mono">IMATGE 01 · PENDENT</span>
+                  <strong>[AFEGIU UNA VISTA EXPLOTADA O UNA FOTO DEL PROTOTIP]</strong>
+                </div>
+                <figcaption>Imatge pendent · Afegiu una llegenda amb la vista i els elements que s’hi mostren.</figcaption>
+              </figure>
+
+              <div className="systems-list" data-reveal>
+                {designSystems.map((system, index) => (
+                  <article className="system-item" key={system.title}>
+                    <div className="system-item__icon"><Icon name={system.icon} size={25} /></div>
+                    <div>
+                      <span className="mono">Sistema {String(index + 1).padStart(2, "0")}</span>
+                      <h3>{system.title}</h3>
+                      <p>{system.text}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section section--paper results-section" id="resultats" aria-labelledby="resultats-title">
+          <div className="container">
+            <SectionHeading
+              id="resultats-title"
+              number="05"
+              eyebrow="El nostre projecte · Resultats"
+              title={<>Primer, la missió.<br />Després, les conclusions.</>}
+              description="Els resultats estan pendents. No publiquem xifres, gràfiques ni telemetria fins que disposem de dades reals i verificades."
+            />
+
+            <div className="results-layout">
+              <div className="results-empty" data-reveal>
+                <div className="results-empty__status">
+                  <span className="status-dot" aria-hidden="true" />
+                  Resultats pendents
+                </div>
+                <div className="results-empty__center">
+                  <Icon name="flask" size={38} />
+                  <strong>Sense dades publicades</strong>
+                  <p>Quan existeixin resultats, aquí hi trobareu les dades, la metodologia d’anàlisi i les conclusions de l’equip.</p>
+                </div>
+                <span className="mono">ESTAT / PENDENT DE RESULTATS</span>
+              </div>
+
+              <div className="results-roadmap" data-reveal>
+                {pendingResults.map((item, index) => (
+                  <article key={item.title}>
+                    <span className="results-roadmap__number">{String(index + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </div>
+                    <span className="tag">Pendent</span>
+                  </article>
+                ))}
+                <p className="results-roadmap__note">Cap valor d’aquesta secció és una simulació de telemetria.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section section--mist gallery-section" id="galeria" aria-labelledby="galeria-title">
+          <div className="container">
+            <SectionHeading
+              id="galeria-title"
+              number="06"
+              eyebrow="El nostre projecte · Galeria"
+              title={<>La missió,<br />també en imatges.</>}
+              description="Un espai per documentar el treball de l’equip, l’evolució del disseny i el llançament. Totes les imatges són pendents d’afegir."
+            />
+
+            <div className="gallery-grid">
+              {galleryItems.map((item, index) => (
+                <figure className={`gallery-item${item.featured ? " gallery-item--featured" : ""}`} key={`${item.category}-${index}`} data-reveal>
+                  <div className="gallery-item__media">
+                    {item.src ? (
+                      <img src={item.src} alt={item.alt} loading="lazy" />
+                    ) : (
+                      <div className="gallery-placeholder" role="img" aria-label={`Imatge pendent: ${item.category}`}>
+                        <span className="gallery-placeholder__corners" aria-hidden="true" />
+                        <Icon name="image" size={34} />
+                        <span>Imatge pendent</span>
+                        <span className="mono">GAL / {String(index + 1).padStart(2, "0")}</span>
+                      </div>
+                    )}
+                  </div>
+                  <figcaption>
+                    <span>{item.category}</span>
+                    <strong>{item.title}</strong>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section" id="contacte" aria-labelledby="contacte-title">
+          <div className="contact-orbit" aria-hidden="true" />
+          <div className="container contact-layout" data-reveal>
+            <div>
+              <p className="eyebrow">07 · Contacte</p>
+              <h2 id="contacte-title">Vols saber-ne més?<br />Parlem.</h2>
+            </div>
+            <div className="contact-card">
+              <Icon name="mail" size={30} />
+              <p>Per qualsevol pregunta sobre canceloni.grax, aquest serà el nostre punt de contacte.</p>
+              {hasContactEmail ? (
+                <a className="contact-email" href={`mailto:${contactEmail}`}>
+                  {contactEmail}<Icon name="arrow" size={24} />
+                </a>
+              ) : (
+                <div className="contact-email contact-email--pending">
+                  <span>[PENDENT: CORREU DE CONTACTE]</span>
+                </div>
+              )}
+              <small>Per activar el correu, substituïu el valor de <code>contactEmail</code> a <code>src/content.ts</code>.</small>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-main">
+          <div className="footer-brand">
+            <a className="brand" href="#inici">canceloni<span>.grax</span></a>
+            <p>Ciència i tecnologia a escala de llauna.</p>
+          </div>
+          <nav aria-label="Navegació del peu de pàgina">
+            <ul>
+              {navItems.filter(({ id }) => id !== "inici").map((item) => (
+                <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <a className="back-to-top" href="#inici">
+            Torna a l’inici <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+        <div className="container footer-bottom">
+          <p>© {new Date().getFullYear()} canceloni.grax</p>
+          <p>Informació general basada en fonts de l’ESA i ESERO Espanya · Consulta: desembre de 2026.</p>
+          <p>Versió informativa · Sense telemetria en viu</p>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+export default App;
