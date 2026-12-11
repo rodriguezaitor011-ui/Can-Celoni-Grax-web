@@ -27,8 +27,8 @@ export function Header({ activeSection }: HeaderProps) {
           <svg className="brand-symbol" viewBox="0 0 38 38" aria-hidden="true">
             <circle cx="19" cy="19" r="15.5" fill="none" stroke="currentColor" strokeDasharray="2 3" />
             <path d="M14 25V13h10v12Z" fill="currentColor" />
-            <path d="M14 17h10M17 13V9h4v4" fill="none" stroke="#091b20" strokeWidth="1.5" />
-            <circle cx="31" cy="8" r="2.5" fill="#f4f7f1" />
+            <path d="M14 17h10M17 13V9h4v4" fill="none" stroke="#050505" strokeWidth="1.5" />
+            <circle cx="31" cy="8" r="2" fill="#b8b8b8" />
           </svg>
           <span>canceloni<span>.grax</span></span>
         </a>
