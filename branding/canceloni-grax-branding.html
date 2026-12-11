@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ca" data-lang="ca">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>canceloni.grax — Proposta d'identitat · Propuesta de identidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --black: #050505;
+    --ink: #111111;
+    --paper: #f5f5f3;
+    --mist: #ebebe9;
+    --accent: #b8b8b8;
+    --gray: #8b8b8b;
+    --line: rgba(255, 255, 255, 0.16);
+    --line-dark: rgba(17, 17, 17, 0.16);
+    --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+    --font-body: "DM Sans", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font-body);
+    background: var(--black);
+    color: var(--paper);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  body[data-lang="es"] .ca { display: none !important; }
+  body[data-lang="ca"] .es { display: none !important; }
+
+  /* ---------- Chrome ---------- */
+  .deck-chrome {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .chrome-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 28px;
+    pointer-events: auto;
+  }
+  .chrome-wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--paper);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 9px;
+  }
+  .chrome-wordmark svg { width: 20px; height: 20px; }
+  .chrome-wordmark em { font-style: normal; color: var(--accent); }
+  .lang-toggle {
+    display: inline-flex; border: 1px solid var(--line); border-radius: 0;
+  }
+  .lang-toggle button {
+    font: 600 11px/1 var(--font-display);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gray); background: transparent; border: 0;
+    padding: 9px 13px; cursor: pointer; transition: color .2s, background .2s;
+  }
+  .lang-toggle button.active { color: var(--black); background: var(--paper); }
+  .chrome-counter {
+    font-family: var(--font-mono, var(--font-display));
+    font-size: 11px; letter-spacing: 0.2em; color: var(--gray);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Slides ---------- */
+  .slide {
+    position: absolute; inset: 0;
+    padding: 84px 6vw 92px;
+    opacity: 0; visibility: hidden;
+    transition: opacity .5s ease;
+    display: grid;
+    align-content: center;
+    overflow: hidden;
+  }
+  .slide.active { opacity: 1; visibility: visible; z-index: 1; }
+  .slide::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 40%, #000 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 40%, #000 20%, transparent 80%);
+    pointer-events: none;
+  }
+  .slide.light { background: var(--paper); color: var(--ink); }
+  .slide.light::before {
+    background-image:
+      linear-gradient(rgba(17,17,17,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(17,17,17,0.03) 1px, transparent 1px);
+  }
+  .slide-inner { position: relative; max-width: 1160px; margin: 0 auto; width: 100%; }
+
+  .kicker {
+    font-family: var(--font-display);
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gray); display: flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+  }
+  .kicker::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+  .light .kicker { color: #777; }
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 700; text-transform: uppercase;
+    line-height: 0.95; letter-spacing: -0.05em;
+    font-size: clamp(44px, 8.2vw, 118px);
+  }
+  .h-display .dim { color: var(--accent); }
+  .light .h-display .dim { color: #b0b0b0; }
+  .lead {
+    margin-top: 26px; max-width: 60ch; color: #c2c2c2; font-size: clamp(15px, 1.6vw, 20px);
+  }
+  .light .lead { color: var(--ink); }
+  .slide-num {
+    position: absolute; right: 6vw; bottom: 34px;
+    font-family: var(--font-display); font-size: 12px; letter-spacing: 0.2em; color: var(--gray);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+
+  .card {
+    border: 1px solid var(--line); padding: 26px 24px;
+    background: rgba(255,255,255,0.02);
+  }
+  .light .card { border-color: var(--line-dark); background: #fff; }
+  .card h3 {
+    font-family: var(--font-display); font-size: 15px; letter-spacing: 0.04em;
+    text-transform: uppercase; margin: 14px 0 8px; font-weight: 600;
+  }
+  .card p { font-size: 13.5px; color: #9d9d9d; }
+  .light .card p { color: #555; }
+  .card .ico { color: var(--accent); }
+  .light .card .ico { color: #888; }
+
+  /* palette swatches */
+  .swatch { border: 1px solid var(--line); }
+  .swatch .chip { height: 150px; }
+  .swatch .meta { padding: 14px 16px; background: rgba(255,255,255,0.02); }
+  .swatch .meta .name { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+  .swatch .meta .vals { margin-top: 6px; font-family: var(--font-display); font-size: 10px; letter-spacing: 0.06em; color: var(--gray); }
+
+  /* type scale */
+  .type-row { display: flex; align-items: baseline; gap: 24px; border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .type-row .spec { flex: 0 0 150px; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.1em; color: var(--gray); text-transform: uppercase; }
+  .type-row .sample { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.03em; }
+
+  /* logo zone */
+  .logo-stage { border: 1px solid var(--line); padding: 44px; background: rgba(255,255,255,0.02); display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .logo-stage.light-bg { background: var(--paper); border-color: var(--line-dark); }
+  .lockup { display: inline-flex; align-items: center; gap: 22px; }
+  .lockup .mark { width: 92px; height: 92px; }
+  .lockup .word { font-family: var(--font-display); font-weight: 700; font-size: 40px; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1; color: var(--paper); }
+  .lockup .word em { font-style: normal; color: var(--accent); }
+  .lockup.on-light .word { color: var(--ink); }
+  .lockup.on-light .word em { color: #7a7a7a; }
+
+  /* construction grid */
+  .construct { position: relative; border: 1px solid var(--line); background:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 24px 24px; min-height: 420px; display: flex; align-items: center; justify-content: center; }
+  .construct svg { width: 240px; height: 240px; }
+
+  /* mockups */
+  .mock { border: 1px solid var(--line); background: rgba(255,255,255,0.02); overflow: hidden; }
+  .mock .screen { padding: 20px; background: var(--paper); color: var(--ink); min-height: 240px; display: flex; flex-direction: column; }
+  .mock .cap { padding: 12px 16px; font-family: var(--font-display); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gray); }
+  .mock .mini-nav { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-display); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .mock .mini-hero { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: 22px; letter-spacing: -0.02em; line-height: 1; margin: auto 0; }
+  .mock .mini-btn { border: 1px solid var(--ink); display: inline-block; padding: 7px 12px; font-family: var(--font-display); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .mock .mini-mark { width: 40px; height: 40px; }
+
+  .do, .dont { border: 1px solid var(--line); padding: 22px; min-height: 150px; }
+  .do { border-left: 3px solid var(--paper); }
+  .dont { border-left: 3px solid #777; opacity: .9; }
+  .do h4, .dont h4 { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 12px; }
+  .do ul, .dont ul { list-style: none; }
+  .do li, .dont li { font-size: 13px; color: #a6a6a6; padding: 5px 0 5px 18px; position: relative; }
+  .do li::before { content: "+"; position: absolute; left: 0; color: var(--paper); }
+  .dont li::before { content: "—"; position: absolute; left: 0; color: #777; }
+
+  /* controls */
+  .controls { position: fixed; right: 28px; bottom: 26px; display: flex; gap: 10px; z-index: 20; pointer-events: auto; }
+  .controls button {
+    width: 46px; height: 46px; border: 1px solid var(--line); background: rgba(5,5,5,0.55);
+    color: var(--paper); cursor: pointer; font-size: 20px; line-height: 1;
+    transition: background .2s, border-color .2s;
+  }
+  .controls button:hover { background: var(--paper); color: var(--black); border-color: var(--paper); }
+  .controls button:disabled { opacity: .3; cursor: default; }
+  .progress { position: fixed; left: 0; bottom: 0; height: 2px; background: var(--accent); z-index: 20; transition: width .3s ease; }
+
+  @media (max-width: 760px) {
+    .slide { padding: 76px 24px 90px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; gap: 18px; }
+    .lockup .word { font-size: 26px; }
+    .chrome-bar { padding: 14px 18px; }
+    .slide-num { right: 20px; }
+  }
+</style>
+</head>
+<body data-lang="ca">
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="mark" viewBox="0 0 38 38">
+        <mask id="body-cutout"><rect width="38" height="38" fill="#fff"/><rect x="13.1" y="16.1" width="11.8" height="1.6" fill="#000"/></mask>
+        <circle cx="19" cy="19" r="15.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.1 3.2"/>
+        <g fill="currentColor" mask="url(#body-cutout)">
+          <path d="M14 25V13h10v12Z"/>
+          <rect x="17" y="9" width="4" height="4"/>
+        </g>
+        <circle cx="31" cy="8" r="2" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="progress" id="progress"></div>
+
+  <div class="deck-chrome">
+    <div class="chrome-bar">
+      <a class="chrome-wordmark" href="#"><svg><use href="#mark"/></svg><span>canceloni<em>.grax</em></span></a>
+      <div class="lang-toggle" role="group" aria-label="Idioma">
+        <button id="lang-ca" class="active" type="button">CA</button>
+        <button id="lang-es" type="button">ES</button>
+      </div>
+      <div class="chrome-counter"><span id="cur">01</span> / 12</div>
+    </div>
+  </div>
+
+  <!-- 01 Portada -->
+  <section class="slide active" data-title="Portada">
+    <div class="slide-inner">
+      <div class="kicker"><span class="ca">Proposta d'identitat</span><span class="es">Propuesta de identidad</span> · 2026</div>
+      <h1 class="h-display">canceloni<span class="dim">.grax</span></h1>
+      <p class="lead ca">Sistema d'identitat visual per a un projecte CanSat. Precís, sobri i tècnic, com la missió que representa.</p>
+      <p class="lead es">Sistema de identidad visual para un proyecto CanSat. Preciso, sobrio y técnico, como la misión que representa.</p>
+      <div class="logo-stage" style="margin-top:44px">
+        <div class="lockup on-light"><svg class="mark" style="color:#050505"><use href="#mark"/></svg><span class="word">canceloni<em>.grax</em></span></div>
+      </div>
+      <span class="slide-num">01</span>
+    </div>
+  </section>
+
+  <!-- 02 Manifiesto -->
+  <section class="slide" data-title="Manifiest">
+    <div class="slide-inner">
+      <div class="kicker"><span class="ca">Manifest · Manifiesto</span><span class="es">Manifiesto</span></div>
+      <h2 class="h-display" style="font-size:clamp(34px,5.8vw,78px)">Petit en mida.<br>Immens en <span class="dim">mètode.</span></h2>
+      <p class="lead ca" style="max-width:58ch">canceloni.grax no és un coet ni un satèl·lit orbital. És la idea que la ciència es pot experimentar a l'escala d'una llauna: mesurar, comunicar, dissenyar i aprendre com un equip espacial, sense sortir de l'atmosfera.</p>
+      <p class="lead es" style="max-width:58ch">canceloni.grax no es un cohete ni un satélite orbital. Es la idea de que la ciencia se puede experimentar a escala de una lata: medir, comunicar, diseñar y aprender como un equipo espacial, sin salir de la atmósfera.</p>
+      <span class="slide-num">02</span>
+    </div>
+  </section>
+
+  <!-- 03 Valores -->
+  <section class="slide" data-title="Valors">
+    <div class="slide-inner">
+      <div class="kicker"><span class="ca">Valors i to de veu</span><span class="es">Valores y tono de voz</span></div>
+      <div class="grid-3">
+        <div class="card"><div class="ico">01</div><h3 class="ca">Precisió</h3><h3 class="es">Precisión</h3><p class="ca">Cada mesura, cada dada, cada paraula té un perquè. Res decoratiu sense funció.</p><p class="es">Cada medida, cada dato, cada palabra tiene un porqué. Nada decorativo sin función.</p></div>
+        <div class="card"><div class="ico">02</div><h3 class="ca">Mètode</h3><h3 class="es">Método</h3><p class="ca">Enginyeria com a procés: dissenyar, provar, mesurar, iterar i documentar.</p><p class="es">Ingeniería como proceso: diseñar, probar, medir, iterar y documentar.</p></div>
+        <div class="card"><div class="ico">03</div><h3 class="ca">Equip</h3><h3 class="es">Equipo</h3><p class="ca">El projecte és col·lectiu: rols clars, objectius compartits i aprenentatge mutu.</p><p class="es">El proyecto es colectivo: roles claros, objetivos compartidos y aprendizaje mutuo.</p></div>
+        <div class="card"><div class="ico">04</div><h3 class="ca">Sobrietat</h3><h3 class="es">Sobriedad</h3><p class="ca">Blanc, negre i silenci visual. La informació parla més que l'ornament.</p><p class="es">Blanco, negro y silencio visual. La información habla más que el ornamento.</p></div>
+        <div class="card"><div class="ico">05</div><h3 class="ca">Curiositat</h3><h3 class="es">Curiosidad</h3><p class="ca">Explorar, preguntar i aprendre és el motor del projecte.</p><p class="es">Explorar, preguntar y aprender es el motor del proyecto.</p></div>
+        <div class="card"><div class="ico">06</div><h3 class="ca">Honestedat</h3><h3 class="es">Honestidad</h3><p class="ca">No publiquem dades ni resultats que no estiguin verificats.</p><p class="es">No publicamos datos ni resultados que no estén verificados.</p></div>
+      </div>
+      <span class="slide-num">03</span>
+    </div>
+  </section>
+
+  <!-- 04 Naming -->
+  <section class="slide" data-title="Naming">
+    <div class="slide-inner grid-2">
+      <div>
+        <div class="kicker"><span class="ca">Naming</span><span class="es">Naming</span></div>
+        <h2 class="h-display" style="font-size:clamp(34px,5.4vw,72px)">canceloni<br><span class="dim">.grax</span></h2>
+      </div>
+      <div>
+        <p class="lead ca" style="max-width:54ch;margin-top:0">Un nom propi en minúscula, amb el punt de domini integrat. Sonoritat tècnica i contundent, fàcil de recordar i d'escriure.</p>
+        <p class="lead es" style="max-width:54ch;margin-top:0">Un nombre propio en minúscula, con el punto de dominio integrado. Sonoridad técnica y contundente, fácil de recordar y de escribir.</p>
+        <div class="card" style="margin-top:26px">
+          <h3><span class="ca">Regles de nomenclatura</span><span class="es">Reglas de nomenclatura</span></h3>
+          <p class="ca">Mantingues el punt i la minúscula. No separis ni alternis majúscules. El nom del CanSat i dels sistemes es documenta en minúscula tècnica.</p>
+          <p class="es">Mantén el punto y la minúscula. No separes ni alternes mayúsculas. El nombre del CanSat y de los sistemas se documenta en minúscula técnica.</p>
+        </div>
+      </div>
+      <span class="slide-num">04</span>
+    </div>
+  </section>
+
+  <!-- 05 Logotipo refinamiento -->
+  <section class="slide" data-title="Logotip">
+    <div class="slide-inner">
+      <div class="kicker"><span class="ca">Logotip · Refinament</span><span class="es">Logotipo · Refinamiento</span></div>
+      <div class="grid-2">
+        <div class="construct"><svg viewBox="0 0 38 38" style="color:#b8b8b8"><use href="#mark"/></svg></div>
+        <div>
+          <p class="lead ca" style="margin-top:0">El símbol manté la idea original —una llauna/satèl·lit dins una òrbita segmentada— i s'afina amb una retícula de 38 unitats, traç constant i un sol eix òptic.</p>
+          <p class="lead es" style="margin-top:0">El símbolo mantiene la idea original —una lata/satélite dentro de una órbita segmentada— y se afina con una retícula de 38 unidades, trazo constante y un solo eje óptico.</p>
+          <div class="card" style="margin-top:26px">
+            <h3><span class="ca">Canvis clau</span><span class="es">Cambios clave</span></h3>
+            <p class="ca">Grosor i separació del guion d'òrbita homogenis · cos alineat al centre vertical · àrea de protecció equivalent a un mòdul de la retícula.</p>
+            <p class="es">Grosor y separación del guion de órbita homogéneos · cuerpo alineado al centro vertical · área de protección equivalente a un módulo de la retícula.</p>
+          </div>
+        </div>
+      </div>
+      <span class="slide-num">05</span>
+    </div>
+  </section>
+
+  <!-- 06 Lockups -->
+  <section class="slide" data-title="Lockups">
+    <div class="slide-inner">
+      <div class="kicker"><span class="ca">Lockups i variants</span><span class="es">Lockups y variantes</span></div>
+      <div class="logo-stage" style="margin-bottom:22px">
+        <div class="lockup"><svg class="mark" style="color:#f5f5f3"><use href="#mark"/></svg><span class="word">canceloni<em>.grax</em></span></div>
+      </div>
+      <div class="logo-stage light-bg" style="margin-bottom:22px">
+        <div class="lockup on-light"><svg class="mark" style="color:#050505"><use href="#mark"/></svg><span class="word">canceloni<em>.grax</em></span></div>
+      </div>
+      <div class="grid-3">
+        <div class="logo-stage"><svg class="mark" style="width:80px;height:80px;color:#f5f5f3"><use href="#mark"/></svg></div>
+        <div class="logo-stage" style="color:#f5f5f3"><span style="font-family:var(--font-display);font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:.05em">canceloni<em style="color:var(--accent);font-style:normal">.grax</em></span></div>
+        <div class="logo-stage"><svg class="mark" style="width:80px;height:80px;color:#f5f5f3"><use href="#mark"/></svg></div>
+      </div>
+      <span class="slide-num">06</span>
+    </div>
+  </section>
+
+  <!-- 07 Paleta -->
+  <section class="slide light" data-title="Paleta">
+    <div class="slide-inner">
+      <div class="kicker"><span class="ca">Paleta de color</span><span class="es">Paleta de color</span></div>
+      <div class="grid-4">
+        <div class="swatch"><div class="chip" style="background:#050505;border-bottom:1px solid #222"></div><div class="meta"><div class="name" style="color:#050505">Negre</div><div class="vals">#050505 · RGB 5 5 5<br>CMYK 0 0 0 98</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#111111;border-bottom:1px solid #222"></div><div class="meta"><div class="name" style="color:#050505">Tinta</div><div class="vals">#111111 · RGB 17 17 17<br>CMYK 0 0 0 93</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#8b8b8b;border-bottom:1px solid #222"></div><div class="meta"><div class="name" style="color:#050505">Gris</div><div class="vals">#8B8B8B · RGB 139 139 139<br>CMYK 0 0 0 45</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#b8b8b8;border-bottom:1px solid #222"></div><div class="meta"><div class="name" style="color:#050505">Accent</div><div class="vals">#B8B8B8 · RGB 184 184 184<br>CMYK 0 0 0 28</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#f5f5f3;border-bottom:1px solid #ddd"></div><div class="meta"><div class="name" style="color:#050505">Paper</div><div class="vals">#F5F5F3 · RGB 245 245 243<br>CMYK 0 0 1 4</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#ebebe9;border-bottom:1px solid #ddd"></div><div class="meta"><div class="name" style="color:#050505">Broma</div><div class="vals">#EBEBE9 · RGB 235 235 233<br>CMYK 0 0 1 8</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#ffffff;border-bottom:1px solid #ddd"></div><div class="meta"><div class="name" style="color:#050505">Blanc</div><div class="vals">#FFFFFF · RGB 255 255 255<br>CMYK 0 0 0 0</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#c2c2c2;border-bottom:1px solid #222"></div><div class="meta"><div class="name" style="color:#050505">Text 2n</div><div class="vals">#C2C2C2 · RGB 194 194 194<br>CMYK 0 0 0 24</div></div></div>
+      </div>
+      <p class="lead" style="margin-top:26px;color:#555;max-width:66ch"><span class="ca">Regla 80/20: superfícies clares o fosques amb el gris com a únic accent. Evita gradients i color cromàtic.</span><span class="es">Regla 80/20: superficies claras u oscuras con el gris como único acento. Evita degradados y color cromático.</span></p>
+      <span class="slide-num">07</span>
+    </div>
+  </section>
+
+  <!-- 08 Tipografía -->
+  <section class="slide" data-title="Tipografia">
+    <div class="slide-inner">
+      <div class="kicker"><span class="ca">Tipografia</span><span class="es">Tipografía</span></div>
+      <div class="grid-2">
+        <div>
+          <div class="card"><h3>Space Grotesk</h3><p class="ca">Títols, numeració i detalls tècnics. Majúscules, traç geomètric i contundent.</p><p class="es">Títulos, numeración y detalles técnicos. Mayúsculas, trazo geométrico y contundente.</p></div>
+          <div class="card" style="margin-top:18px"><h3>DM Sans</h3><p class="ca">Cos de text i lectura. Neutra, oberta i còmoda en paràgrafs.</p><p class="es">Cuerpo de texto y lectura. Neutra, abierta y cómoda en párrafos.</p></div>
+        </div>
+        <div>
+          <div class="type-row"><span class="spec">Display / 01</span><span class="sample" style="font-size:34px">Missió</span></div>
+          <div class="type-row"><span class="spec">Títol / 02</span><span class="sample" style="font-size:24px">Disseny</span></div>
+          <div class="type-row"><span class="spec">Etiqueta / 03</span><span class="sample" style="font-size:14px;letter-spacing:.16em;font-weight:500;color:#c2c2c2">Galeria</span></div>
+          <div class="type-row"><span class="spec" style="color:var(--gray)">Cos / 04</span><span style="font-family:var(--font-body);font-size:15px;color:#c2c2c2">Un petit satèl·lit. Una gran oportunitat.</span></div>
+        </div>
+      </div>
+      <span class="slide-num">08</span>
+    </div>
+  </section>
+
+  <!-- 09 Sistema visual -->
+  <section class="slide" data-title="Sistema">
+    <div class="slide-inner">
+      <div class="kicker"><span class="ca">Sistema visual</span><span class="es">Sistema visual</span></div>
+      <div class="grid-3">
+        <div class="card"><div class="ico" style="color:var(--accent);font-family:var(--font-display);font-size:20px;font-weight:700">+</div><h3><span class="ca">Retícula i línies</span><span class="es">Retícula y líneas</span></h3><p class="ca">Línies fines d'1 px, cantonades rectes i composicions amb molt espai negatiu.</p><p class="es">Líneas finas de 1 px, esquinas rectas y composiciones con mucho espacio negativo.</p></div>
+        <div class="card"><div class="ico" style="color:var(--accent);font-family:var(--font-display);font-size:20px;font-weight:700">#</div><h3><span class="ca">Etiquetes tècniques</span><span class="es">Etiquetas técnicas</span></h3><p class="ca">Monospace en majúscules per a coordenades, referències i estats (01/04, PENDENT…).</p><p class="es">Monospace en mayúsculas para coordenadas, referencias y estados (01/04, PENDIENTE…).</p></div>
+        <div class="card"><div class="ico" style="color:var(--accent);font-family:var(--font-display);font-size:20px;font-weight:700">◎</div><h3><span class="ca">Òrbites i marques</span><span class="es">Órbitas y marcas</span></h3><p class="ca">Cercles segmentats i creuetes com a motius gràfics d'accent espacial.</p><p class="es">Círculos segmentados y cruces como motivos gráficos de acento espacial.</p></div>
+      </div>
+      <span class="slide-num">09</span>
+    </div>
+  </section>
+
+  <!-- 10 Aplicaciones / mockups -->
+  <section class="slide" data-title="Aplicacions">
+    <div class="slide-inner">
+      <div class="kicker"><span class="ca">Aplicacions · Mockups</span><span class="es">Aplicaciones · Mockups</span></div>
+      <div class="grid-4">
+        <div class="mock"><div class="screen">
+          <div class="mini-nav"><span>canceloni.grax</span><span>☰</span></div>
+          <div class="mini-hero">Missió<br>a escala</div>
+          <span class="mini-btn">Explora</span>
+        </div><div class="cap"><span class="ca">Web</span><span class="es">Web</span></div></div>
+
+        <div class="mock"><div class="screen" style="background:#050505;color:#f5f5f3;align-items:center;justify-content:center;gap:16px">
+          <svg class="mini-mark" style="color:#f5f5f3"><use href="#mark"/></svg>
+          <div style="font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:16px">canceloni.grax</div>
+        </div><div class="cap"><span class="ca">Xarxes socials</span><span class="es">Redes sociales</span></div></div>
+
+        <div class="mock"><div class="screen" style="background:#050505;color:#f5f5f3">
+          <svg class="mini-mark" style="color:#b8b8b8"><use href="#mark"/></svg>
+          <div style="font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:18px;margin-top:14px">Document<br>de disseny</div>
+          <div style="margin-top:12px;font-family:var(--font-display);font-size:9px;letter-spacing:.16em;color:#8b8b8b;text-transform:uppercase">01 / VERSIÓ 0.1</div>
+        </div><div class="cap"><span class="ca">Documentació</span><span class="es">Documentación</span></div></div>
+
+        <div class="mock"><div class="screen" style="align-items:center;justify-content:center;gap:12px">
+          <svg class="mini-mark" style="color:#050505"><use href="#mark"/></svg>
+          <div style="font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:13px;text-align:center">Equip<br>canceloni.grax</div>
+        </div><div class="cap"><span class="ca">Cartelleria / insígnia</span><span class="es">Cartelería / insignia</span></div></div>
+      </div>
+      <span class="slide-num">10</span>
+    </div>
+  </section>
+
+  <!-- 11 Do's & Don'ts -->
+  <section class="slide" data-title="Ús correcte">
+    <div class="slide-inner">
+      <div class="kicker"><span class="ca">Do's &amp; Don'ts</span><span class="es">Do's &amp; Don'ts</span></div>
+      <div class="grid-2">
+        <div class="do">
+          <h4 style="color:var(--paper)">✓ <span class="ca">Sí</span><span class="es">Sí</span></h4>
+          <ul>
+            <li class="ca">Mantén l'àrea de protecció al voltant del símbol.</li><li class="es">Mantén el área de protección alrededor del símbolo.</li>
+            <li class="ca">Usa blanc sobre fosc i negre sobre clar.</li><li class="es">Usa blanco sobre oscuro y negro sobre claro.</li>
+            <li class="ca">Respecta la minúscula i el punt de .grax.</li><li class="es">Respeta la minúscula y el punto de .grax.</li>
+            <li class="ca">Aplica la paleta monocroma.</li><li class="es">Aplica la paleta monocroma.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4 style="color:#777">✕ <span class="ca">No</span><span class="es">No</span></h4>
+          <ul>
+            <li class="ca">No deformis, giris ni retallis el símbol.</li><li class="es">No deformes, gires ni recortes el símbolo.</li>
+            <li class="ca">No canviïs els colors ni afegeixis gradients.</li><li class="es">No cambies los colores ni añadas degradados.</li>
+            <li class="ca">No substitueixis el punt ni posis majúscules.</li><li class="es">No sustituyas el punto ni pongas mayúsculas.</li>
+            <li class="ca">No escriguis el nom amb una altra tipografia.</li><li class="es">No escribas el nombre con otra tipografía.</li>
+          </ul>
+        </div>
+      </div>
+      <span class="slide-num">11</span>
+    </div>
+  </section>
+
+  <!-- 12 Cierre -->
+  <section class="slide" data-title="Gràcies">
+    <div class="slide-inner" style="text-align:center">
+      <div class="kicker" style="justify-content:center">canceloni.grax · 2026</div>
+      <h1 class="h-display">Llesta per<br><span class="dim">enlairar.</span></h1>
+      <p class="lead" style="margin-inline:auto"><span class="ca">Gràcies per la vostra atenció. Construïm junts la propera iteració de la identitat.</span><span class="es">Gracias por vuestra atención. Construyamos juntos la próxima iteración de la identidad.</span></p>
+      <div class="logo-stage" style="margin-top:40px;max-width:420px;margin-inline:auto">
+        <div class="lockup"><svg class="mark" style="color:#f5f5f3"><use href="#mark"/></svg><span class="word">canceloni<em>.grax</em></span></div>
+      </div>
+      <span class="slide-num">12</span>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button id="prev" type="button" aria-label="Anterior">←</button>
+    <button id="next" type="button" aria-label="Següent">→</button>
+  </div>
+
+<script>
+  (function () {
+    var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+    var total = slides.length;
+    var idx = 0;
+    var prev = document.getElementById("prev");
+    var next = document.getElementById("next");
+    var cur = document.getElementById("cur");
+    var progress = document.getElementById("progress");
+
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function go(i) {
+      idx = Math.max(0, Math.min(total - 1, i));
+      slides.forEach(function (s, k) { s.classList.toggle("active", k === idx); });
+      cur.textContent = pad(idx + 1);
+      progress.style.width = ((idx + 1) / total * 100) + "%";
+      prev.disabled = idx === 0;
+      next.disabled = idx === total - 1;
+    }
+    prev.addEventListener("click", function () { go(idx - 1); });
+    next.addEventListener("click", function () { go(idx + 1); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); go(idx + 1); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(idx - 1); }
+      else if (e.key === "Home") { e.preventDefault(); go(0); }
+      else if (e.key === "End") { e.preventDefault(); go(total - 1); }
+    });
+
+    var langCa = document.getElementById("lang-ca");
+    var langEs = document.getElementById("lang-es");
+    function setLang(lang) {
+      document.body.setAttribute("data-lang", lang);
+      document.documentElement.setAttribute("lang", lang);
+      langCa.classList.toggle("active", lang === "ca");
+      langEs.classList.toggle("active", lang === "es");
+    }
+    langCa.addEventListener("click", function () { setLang("ca"); });
+    langEs.addEventListener("click", function () { setLang("es"); });
+
+    go(0);
+  })();
+</script>
+</body>
+</html>

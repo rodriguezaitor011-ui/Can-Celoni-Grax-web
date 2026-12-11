@@ -428,7 +428,9 @@ function App() {
                   <span>[PENDENT: CORREU DE CONTACTE]</span>
                 </div>
               )}
-              <small>Per activar el correu, substituïu el valor de <code>contactEmail</code> a <code>src/content.ts</code>.</small>
+              {!hasContactEmail && (
+                <small>Per activar el correu, substituïu el valor de <code>contactEmail</code> a <code>src/content.ts</code>.</small>
+              )}
             </div>
           </div>
         </section>
@@ -437,8 +439,27 @@ function App() {
       <footer className="site-footer">
         <div className="container footer-main">
           <div className="footer-brand">
-            <a className="brand" href="#inici">canceloni<span>.grax</span></a>
+            <a className="brand" href="#inici"><span>canceloni<span>.grax</span></span></a>
             <p>Ciència i tecnologia a escala de llauna.</p>
+            <a
+              className="footer-school"
+              href="https://agora.xtec.cat/iepallerola/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/logo-ie-pallerola.png"
+                alt="Institut Escola Pallerola"
+                width="72"
+                height="72"
+                loading="lazy"
+              />
+              <div>
+                <span>Centre educatiu</span>
+                <strong>Institut Escola Pallerola</strong>
+                <span className="sr-only">(S’obre en una finestra nova)</span>
+              </div>
+            </a>
           </div>
           <nav aria-label="Navegació del peu de pàgina">
             <ul>

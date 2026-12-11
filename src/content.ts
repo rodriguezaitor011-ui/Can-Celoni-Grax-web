@@ -6,9 +6,8 @@ import type { IconName } from "./components/Icons";
  * No hi ha dades de vol, noms propis ni especificacions tècniques inventades.
  */
 
-// Afegiu aquí el correu real, per exemple: "equip@exemple.cat".
-// Si queda buit, la web mostra un marcador i no crea cap enllaç mailto.
-export const contactEmail = "";
+// Correu oficial del projecte.
+export const contactEmail = "canceloni.grax@gmail.com";
 
 export const navItems = [
   { id: "inici", label: "Inici" },
