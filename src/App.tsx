@@ -297,11 +297,22 @@ function App() {
                 <article className="member-card" key={member.number} data-reveal>
                   <div className="member-card__portrait" aria-hidden="true">
                     <span>{member.number}</span>
-                    <svg viewBox="0 0 180 140">
-                      <circle cx="90" cy="56" r="25" />
-                      <path d="M45 137c2-33 19-51 45-51s43 18 45 51" />
-                    </svg>
-                    <span className="member-card__photo-label">Espai per a una foto</span>
+                    {member.photo ? (
+                      <img
+                        className="member-card__photo"
+                        src={member.photo}
+                        alt={`Fotografia de ${member.name}`}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <>
+                        <svg viewBox="0 0 180 140">
+                          <circle cx="90" cy="56" r="25" />
+                          <path d="M45 137c2-33 19-51 45-51s43 18 45 51" />
+                        </svg>
+                        <span className="member-card__photo-label">Espai per a una foto</span>
+                      </>
+                    )}
                   </div>
                   <div className="member-card__body">
                     <p className="member-card__role">{member.role}</p>

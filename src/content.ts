@@ -91,20 +91,23 @@ export const teamMembers = [
   {
     number: "01",
     name: "Aitor Rodriguez",
-    role: "[PENDENT: ROL DINS L’EQUIP]",
-    bio: "[PENDENT: BIOGRAFIA BREU I TASCA EN EL PROJECTE]",
+    role: "CTO · Cap tècnic",
+    bio: "Estudiant apassionat per la tecnologia i l’exploració, amb ganes d’aprendre i de crear solucions des de l’espai.",
+    photo: "/images/aitor-rodriguez.jpg",
   },
   {
     number: "02",
     name: "Youness Garrouj",
-    role: "[PENDENT: ROL DINS L’EQUIP]",
+    role: "Cap d’estructura",
     bio: "[PENDENT: BIOGRAFIA BREU I TASCA EN EL PROJECTE]",
+    photo: "/images/youness-garrouj.jpg",
   },
   {
     number: "03",
     name: "Ilyass Atrar",
-    role: "[PENDENT: ROL DINS L’EQUIP]",
+    role: "Cap de màrqueting · Enginyer de caiguda",
     bio: "[PENDENT: BIOGRAFIA BREU I TASCA EN EL PROJECTE]",
+    photo: "/images/ilyass-atrar.jpg",
   },
 ] as const;
 
