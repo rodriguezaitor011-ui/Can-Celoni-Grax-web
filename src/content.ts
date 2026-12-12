@@ -202,3 +202,31 @@ export const galleryItems: GalleryItem[] = [
     alt: "",
   },
 ];
+
+export type Collaborator = {
+  name: string;
+  contribution: string | null;
+  logo: string | null;
+  url: string | null;
+};
+
+export const collaborators: Collaborator[] = [
+  {
+    name: "[PENDENT: NOM DE L’EMPRESA]",
+    contribution: null,
+    logo: null,
+    url: null,
+  },
+  {
+    name: "[PENDENT: NOM DE L’EMPRESA]",
+    contribution: null,
+    logo: null,
+    url: null,
+  },
+  {
+    name: "[PENDENT: NOM DE L’EMPRESA]",
+    contribution: null,
+    logo: null,
+    url: null,
+  },
+] as const;

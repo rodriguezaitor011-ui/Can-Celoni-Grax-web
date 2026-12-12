@@ -1646,6 +1646,113 @@ code {
   letter-spacing: 0.035em;
 }
 
+/* ---------- Col·laboradors ---------- */
+
+.collaborators-section {
+  background: var(--night);
+  border-top: 1px solid #242424;
+  color: var(--paper);
+  padding: clamp(5rem, 8vw, 8rem) 0;
+  overflow: hidden;
+}
+
+.collaborators-section .eyebrow {
+  color: #8f8f8f;
+}
+
+.collaborators-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin: 0.25rem 0 1rem;
+}
+
+.collaborators-section .section-heading__content p {
+  font-size: 0.95rem;
+  color: #a0a0a0;
+  max-width: 60ch;
+  margin: 0 0 3rem;
+}
+
+.collaborators-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.collaborator-bay {
+  position: relative;
+  min-width: 0;
+}
+
+.collaborator-bay__frame {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #292929;
+  pointer-events: none;
+}
+
+.collaborator-bay__logo-link {
+  display: block;
+}
+
+.collaborator-bay__logo {
+  width: 100%;
+  height: auto;
+  max-height: 90px;
+  filter: grayscale(100%) contrast(1.1);
+  object-fit: contain;
+  object-position: center;
+  background: #0d0d0d;
+  display: block;
+  margin: 0 auto 1.5rem;
+}
+
+.collaborator-bay__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  height: 90px;
+  background: #0d0d0d;
+  border: 1px solid #292929;
+  margin-bottom: 1.5rem;
+}
+
+.collaborator-bay__placeholder .mono {
+  color: #555555;
+}
+
+.collaborator-bay__placeholder-text {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #666666;
+}
+
+.collaborator-bay__body h3 {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+  color: var(--paper);
+}
+
+.collaborator-bay__contribution {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: #858585;
+  margin: 0;
+}
+
+.collaborator-bay:hover .collaborator-bay__frame {
+  border-color: #555555;
+}
+
 /* ---------- Contacte ---------- */
 
 .contact-section {
@@ -2064,6 +2171,10 @@ a.contact-email:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .collaborators-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .footer-main {
     grid-template-columns: 1fr 1fr;
   }
@@ -2194,6 +2305,7 @@ a.contact-email:hover {
 
   .variables-grid,
   .team-grid,
+  .collaborators-grid,
   .mission-types,
   .gallery-grid {
     grid-template-columns: 1fr;
