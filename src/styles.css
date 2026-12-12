@@ -286,6 +286,19 @@ code {
   flex-shrink: 0;
 }
 
+.brand-separator {
+  width: 1px;
+  height: 28px;
+  background: #303030;
+  margin: 0 0.75rem;
+}
+
+.header-school img {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
 .desktop-nav {
   margin-left: auto;
 }
@@ -826,10 +839,6 @@ code {
 }
 
 .process-step:first-child {
-  border-top: 1px solid #292929;
-}
-
-.process-step:first-child {
   border-top: 1px solid var(--line-light);
 }
 
@@ -855,11 +864,12 @@ code {
   letter-spacing: 0.015em;
   text-transform: uppercase;
   margin-bottom: 0.45rem;
+  color: var(--paper);
 }
 
 .process-step p {
   max-width: 56ch;
-  color: var(--ink-soft);
+  color: #a3a3a3;
   font-size: 0.95rem;
 }
 
@@ -1394,7 +1404,7 @@ code {
   font-size: 0.59rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #595959;
+  color: #a3a3a3;
 }
 
 .system-item h3 {
@@ -1403,12 +1413,13 @@ code {
   letter-spacing: 0.015em;
   text-transform: uppercase;
   margin: 0.25rem 0 0.5rem;
+  color: var(--paper);
 }
 
 .system-item p {
   max-width: 50ch;
   font-size: 0.88rem;
-  color: var(--ink-soft);
+  color: #a3a3a3;
 }
 
 /* ---------- Resultats ---------- */
@@ -2082,6 +2093,10 @@ a.contact-email:hover {
   }
 
   .header-contact {
+    display: none;
+  }
+
+  .header-school {
     display: none;
   }
 

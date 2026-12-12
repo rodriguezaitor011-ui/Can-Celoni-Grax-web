@@ -33,6 +33,12 @@ export function Header({ activeSection }: HeaderProps) {
           <span>canceloni<span>.grax</span></span>
         </a>
 
+        <span className="brand-separator" aria-hidden="true" />
+
+        <a className="header-school" href="https://agora.xtec.cat/iepallerola/" target="_blank" rel="noopener noreferrer" aria-label="Institut Escola Pallerola">
+          <img src="/images/logo-ie-pallerola.png" alt="Institut Escola Pallerola" width="72" height="72" loading="lazy" />
+        </a>
+
         <nav className="desktop-nav" aria-label="Navegació principal">
           <ul>
             {navItems.filter(({ id }) => id !== "inici" && id !== "contacte").map((item) => (
