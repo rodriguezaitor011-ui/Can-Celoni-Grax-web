@@ -87,6 +87,15 @@ export const missionVariables: MissionVariable[] = [
   },
 ];
 
+export const secondaryMission = {
+  title: "Reconstrucció del terreny i estudi de l’escorrentia",
+  paragraphs: [
+    "Durant el descens, el nostre CanSat enregistrarà imatges del terreny amb una càmera orientada cap a terra. També recollirà dades de posició, altura i orientació per situar les imatges i conèixer les condicions en què s’han obtingut.",
+    "Després del vol, combinarem les imatges mitjançant fotogrametria per crear un model tridimensional aproximat de la superfície. L’analitzarem per identificar zones baixes i possibles canals d’escorrentia, és a dir, els camins que podria seguir l’aigua de pluja. Finalment, compararem el model amb dades topogràfiques de referència per valorar-ne la precisió.",
+    "Aquesta missió ens permetrà explorar com es poden utilitzar les imatges captades des de l’aire per estudiar el relleu i el moviment de l’aigua sobre el terreny.",
+  ],
+} as const;
+
 export const teamMembers = [
   {
     number: "01",

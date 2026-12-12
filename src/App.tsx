@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Header } from "./components/Header";
 import { Icon } from "./components/Icons";
+import { MissionIllustration } from "./components/MissionIllustration";
 import { SectionHeading } from "./components/SectionHeading";
 import {
   canSatSteps,
@@ -12,6 +13,7 @@ import {
   navItems,
   pendingResults,
   researchSources,
+  secondaryMission,
   teamMembers,
 } from "./content";
 
@@ -241,8 +243,8 @@ function App() {
               id="missio-title"
               number="02"
               eyebrow="El nostre projecte · Dades confirmades"
-              title={<>Quatre variables.<br /><span className="text-accent">Una missió per concretar.</span></>}
-              description="De moment, el nostre CanSat recull temperatura, pressió, altitud i ubicació. Aquestes són les dades confirmades del projecte; la resta d’objectius encara s’han de definir."
+              title={<>Quatre variables.<br /><span className="text-accent">Una missió per descobrir.</span></>}
+              description="El nostre CanSat recull temperatura, pressió, altitud i ubicació. A aquestes quatre variables primàries s’hi afegeix una missió secundària pròpia: reconstruir el relleu del terreny i localitzar possibles rutes d’escorrentia."
             />
 
             <div className="variables-grid">
@@ -259,20 +261,31 @@ function App() {
               ))}
             </div>
 
-            <div className="mission-pending" data-reveal>
-              <div className="mission-pending__status">
-                <Icon name="clock" size={25} />
-                <span>Objectius de missió</span>
-                <strong>Pendent de definició</strong>
+            <div className="secondary-mission" data-reveal>
+              <div className="secondary-mission__intro">
+                <div className="secondary-mission__status">
+                  <Icon name="image" size={25} />
+                  <span>Objectiu de missió</span>
+                  <strong>Missió secundària</strong>
+                </div>
+                <div className="secondary-mission__copy">
+                  <h3>{secondaryMission.title}</h3>
+                  {secondaryMission.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
               </div>
-              <div className="mission-pending__content">
-                <p className="placeholder-text">[PENDENT: OBJECTIUS CIENTÍFICS I TECNOLÒGICS]</p>
-                <p>Aquest espai explicarà què volem investigar, quina utilitat tenen les mesures i com avaluarem la missió.</p>
-              </div>
-              <div className="mission-pending__details">
-                <span>Missió secundària <strong>Pendent</strong></span>
-                <span>Calendari i llançament <strong>Pendent</strong></span>
-              </div>
+
+              <figure className="secondary-mission__figure">
+                <MissionIllustration />
+                <figcaption>
+                  <span className="mono">Il·lustració conceptual</span>
+                  <p>
+                    Procés en tres passos: captura d’imatges durant el descens, reconstrucció del relleu per fotogrametria
+                    i localització de possibles rutes d’escorrentia.
+                  </p>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>
