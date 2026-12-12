@@ -112,7 +112,7 @@ export function CanSatStage() {
   const hint = mode === "ready"
     ? reducedMotion
       ? ""
-      : "Model il·lustratiu. El desplegament del paracaigudes es repeteix cada 10 segons."
+      : ""
     : compact
       ? "Alternativa estàtica. El model 3D només es carrega si el demanes."
       : "S'està preparant el model 3D. Mentrestant es mostra la il·lustració estàtica.";

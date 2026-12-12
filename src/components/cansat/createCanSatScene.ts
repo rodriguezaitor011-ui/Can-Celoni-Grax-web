@@ -82,8 +82,8 @@ export async function createCanSatScene(
 
   const metal = new THREE.MeshStandardMaterial({
     color: 0xd4d4d2,
-    metalness: 0.78,
-    roughness: 0.34,
+    metalness: 0.86,
+    roughness: 0.26,
   });
   const metalDark = new THREE.MeshStandardMaterial({
     color: 0x6e6e6c,
@@ -92,8 +92,8 @@ export async function createCanSatScene(
   });
   const lidMaterial = new THREE.MeshStandardMaterial({
     color: 0xeeeeec,
-    metalness: 0.7,
-    roughness: 0.28,
+    metalness: 0.82,
+    roughness: 0.22,
   });
   const cordMaterial = new THREE.MeshStandardMaterial({
     color: 0xf2f2f0,
@@ -347,8 +347,13 @@ export async function createCanSatScene(
       nextInterval = now + intervalMs;
     }
     layoutDeploy();
-    const auto = !reducedMotion && !dragging && now > autoPausedUntil && deploy >= 1;
-    if (auto) yaw += 0.045 * dt;
+    const auto = !reducedMotion && !dragging && deploy >= 1;
+    if (auto) yaw += 0.018 * dt;
+    if (now >= nextInterval) {
+      deploy = 0;
+      deployTarget = 1;
+      nextInterval = now + intervalMs;
+    }
     assembly.rotation.y = yaw;
     assembly.rotation.x = pitch;
     renderer.render(scene, camera);
