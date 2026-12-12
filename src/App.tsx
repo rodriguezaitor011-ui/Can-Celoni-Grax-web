@@ -216,6 +216,46 @@ function App() {
           </div>
         </section>
 
+        <section className="section section--night collaborators-section" id="col·laboradors" aria-labelledby="col·laboradors-title">
+          <div className="container">
+            <div className="section-heading" data-reveal>
+              <div className="section-heading__meta">
+                <span className="eyebrow">XARXA DE SUPORT</span>
+              </div>
+              <div className="section-heading__content">
+                <h2 id="col·laboradors-title">Estació de Terra</h2>
+                <p>Empreses i institucions que donen suport a canceloni.grax.</p>
+              </div>
+            </div>
+
+            <div className="collaborators-grid" data-reveal>
+              {collaborators.map((collaborator) => (
+                <article className="collaborator-bay" key={collaborator.name}>
+                  <div className="collaborator-bay__frame" aria-hidden="true" />
+                  {collaborator.logo && collaborator.url ? (
+                    <a href={collaborator.url} target="_blank" rel="noopener noreferrer" className="collaborator-bay__logo-link">
+                      <img src={collaborator.logo} alt={collaborator.name} loading="lazy" className="collaborator-bay__logo" />
+                    </a>
+                  ) : collaborator.logo ? (
+                    <img src={collaborator.logo} alt={collaborator.name} loading="lazy" className="collaborator-bay__logo" />
+                  ) : (
+                    <div className="collaborator-bay__placeholder">
+                      <span className="mono">COL / {String(collaborators.indexOf(collaborator) + 1).padStart(2, "0")}</span>
+                      <span className="collaborator-bay__placeholder-text">Espai reservat per al logotip</span>
+                    </div>
+                  )}
+                  <div className="collaborator-bay__body">
+                    <h3>{collaborator.name}</h3>
+                    {collaborator.contribution && (
+                      <p className="collaborator-bay__contribution">{collaborator.contribution}</p>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="section section--night mission-section" id="missio" aria-labelledby="missio-title">
           <div className="mission-decoration" aria-hidden="true">04</div>
           <div className="container">
@@ -406,46 +446,6 @@ function App() {
                     <strong>{item.title}</strong>
                   </figcaption>
                 </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section section--night collaborators-section" id="col·laboradors" aria-labelledby="col·laboradors-title">
-          <div className="container">
-            <div className="section-heading" data-reveal>
-              <div className="section-heading__meta">
-                <span className="eyebrow">XARXA DE SUPORT</span>
-              </div>
-              <div className="section-heading__content">
-                <h2 id="col·laboradors-title">Estació de Terra</h2>
-                <p>Empreses i institucions que donen suport a canceloni.grax.</p>
-              </div>
-            </div>
-
-            <div className="collaborators-grid" data-reveal>
-              {collaborators.map((collaborator) => (
-                <article className="collaborator-bay" key={collaborator.name}>
-                  <div className="collaborator-bay__frame" aria-hidden="true" />
-                  {collaborator.logo && collaborator.url ? (
-                    <a href={collaborator.url} target="_blank" rel="noopener noreferrer" className="collaborator-bay__logo-link">
-                      <img src={collaborator.logo} alt={collaborator.name} loading="lazy" className="collaborator-bay__logo" />
-                    </a>
-                  ) : collaborator.logo ? (
-                    <img src={collaborator.logo} alt={collaborator.name} loading="lazy" className="collaborator-bay__logo" />
-                  ) : (
-                    <div className="collaborator-bay__placeholder">
-                      <span className="mono">COL / {String(collaborators.indexOf(collaborator) + 1).padStart(2, "0")}</span>
-                      <span className="collaborator-bay__placeholder-text">Espai reservat per al logotip</span>
-                    </div>
-                  )}
-                  <div className="collaborator-bay__body">
-                    <h3>{collaborator.name}</h3>
-                    {collaborator.contribution && (
-                      <p className="collaborator-bay__contribution">{collaborator.contribution}</p>
-                    )}
-                  </div>
-                </article>
               ))}
             </div>
           </div>

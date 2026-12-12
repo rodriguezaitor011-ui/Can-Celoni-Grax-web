@@ -9,7 +9,6 @@ import * as THREE from "three";
 export type CanSatSceneController = {
   setReducedMotion: (value: boolean) => void;
   setVisible: (value: boolean) => void;
-  replayDeploy: () => void;
   dispose: () => void;
 };
 
@@ -275,6 +274,8 @@ export async function createCanSatScene(
   let deploy = reducedMotion ? 1 : 0;
   let deployTarget = 1;
   let autoPausedUntil = reducedMotion ? Number.POSITIVE_INFINITY : 0;
+  const intervalMs = 10 * 1000;
+  let nextInterval = performance.now() + intervalMs;
   let visible = true;
   let running = true;
   let raf = 0;
@@ -340,6 +341,11 @@ export async function createCanSatScene(
       deploy = Math.min(deployTarget, deploy + dt / 1.45);
     }
     if (reducedMotion) deploy = 1;
+    if (!reducedMotion && now >= nextInterval) {
+      deploy = 0;
+      deployTarget = 1;
+      nextInterval = now + intervalMs;
+    }
     layoutDeploy();
     const auto = !reducedMotion && !dragging && now > autoPausedUntil && deploy >= 1;
     if (auto) yaw += 0.045 * dt;
@@ -407,6 +413,7 @@ export async function createCanSatScene(
     pointerId = -1;
     if (host.hasPointerCapture(event.pointerId)) host.releasePointerCapture(event.pointerId);
     pauseAuto();
+    nextInterval = performance.now() + intervalMs;
   }
 
   function onKeyDown(event: KeyboardEvent) {
@@ -446,26 +453,17 @@ export async function createCanSatScene(
         deploy = 1;
         deployTarget = 1;
         autoPausedUntil = Number.POSITIVE_INFINITY;
+        nextInterval = performance.now() + intervalMs;
         layoutDeploy();
       } else if (autoPausedUntil === Number.POSITIVE_INFINITY) {
         autoPausedUntil = 0;
+        nextInterval = performance.now() + intervalMs;
       }
     },
     setVisible(value: boolean) {
       visible = value;
       if (value && !document.hidden) start();
       else stop();
-    },
-    replayDeploy() {
-      if (reducedMotion) {
-        deploy = 1;
-        deployTarget = 1;
-        layoutDeploy();
-        return;
-      }
-      deploy = 0;
-      deployTarget = 1;
-      pauseAuto(1800);
     },
     dispose() {
       running = false;

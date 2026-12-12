@@ -649,11 +649,11 @@ code {
 }
 
 .hero-variables {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem;
-  max-width: 520px;
-  margin-top: 1.15rem;
+  display: none;
+}
+
+.cansat-stage__callouts-hidden {
+  display: none;
 }
 
 .hero-variables li {
@@ -731,14 +731,11 @@ code {
   display: block;
 }
 
-.cansat-callouts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.4rem;
-  margin-top: 0.85rem;
+.cansat-stage__callouts-hidden {
+  display: none;
 }
 
-.cansat-callouts li {
+.cansat-callouts {
   min-height: 40px;
   display: flex;
   align-items: center;

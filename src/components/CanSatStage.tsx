@@ -1,5 +1,4 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { missionVariables } from "../content";
 import { CanSatVisual } from "./CanSatVisual";
 import type { CanSatSceneController } from "./cansat/createCanSatScene";
 
@@ -24,7 +23,6 @@ export function CanSatStage() {
   const [reducedMotion, setReducedMotion] = useState(prefersReducedMotion);
   const [compact, setCompact] = useState(prefersCompactScene);
   const [armed, setArmed] = useState(false);
-  const [live, setLive] = useState("");
   const captionId = useId();
   const hintId = useId();
 
@@ -111,19 +109,10 @@ export function CanSatStage() {
     return () => observer.disconnect();
   }, [mode]);
 
-  function replay() {
-    sceneRef.current?.replayDeploy();
-    setLive(
-      reducedMotion
-        ? "El paracaigudes es mostra desplegat, sense animació."
-        : "S'ha tornat a iniciar el desplegament del paracaigudes.",
-    );
-  }
-
   const hint = mode === "ready"
     ? reducedMotion
-      ? "Arrossega o usa les fletxes per girar. Sense rotació automàtica."
-      : "Arrossega o usa les fletxes per girar. La rotació automàtica és molt lenta i es pausa en interactuar."
+      ? ""
+      : "Model il·lustratiu. El desplegament del paracaigudes es repeteix cada 10 segons."
     : compact
       ? "Alternativa estàtica. El model 3D només es carrega si el demanes."
       : "S'està preparant el model 3D. Mentrestant es mostra la il·lustració estàtica.";
@@ -144,12 +133,6 @@ export function CanSatStage() {
         />
       </div>
 
-      <ul className="cansat-callouts" aria-label="Variables confirmades, sense valors mesurats">
-        {missionVariables.map((variable) => (
-          <li key={variable.title}>{variable.title}</li>
-        ))}
-      </ul>
-
       <div className="cansat-stage__controls">
         {compact && mode !== "ready" && mode !== "loading" && (
           <button type="button" className="button button--ghost cansat-stage__action" onClick={() => setArmed(true)}>
@@ -162,15 +145,9 @@ export function CanSatStage() {
             El model 3D no s'ha pogut carregar. Es manté la il·lustració estàtica.
           </p>
         )}
-        {mode === "ready" && (
-          <button type="button" className="button button--ghost cansat-stage__action" onClick={replay}>
-            Torna a veure el desplegament
-          </button>
-        )}
         <p id={hintId} className="cansat-stage__hint">{hint}</p>
       </div>
 
-      <p className="sr-only" aria-live="polite">{live}</p>
       <figcaption id={captionId}>Il·lustració conceptual · No representa el disseny tècnic del prototip</figcaption>
     </figure>
   );
