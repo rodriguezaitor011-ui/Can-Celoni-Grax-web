@@ -90,27 +90,21 @@ export const missionVariables: MissionVariable[] = [
 export const teamMembers = [
   {
     number: "01",
-    name: "[PENDENT: NOM I COGNOMS]",
+    name: "Aitor Rodriguez",
     role: "[PENDENT: ROL DINS L’EQUIP]",
-    bio: "Afegiu aquí una breu presentació de l’integrant i la seva tasca en el projecte.",
+    bio: "[PENDENT: BIOGRAFIA BREU I TASCA EN EL PROJECTE]",
   },
   {
     number: "02",
-    name: "[PENDENT: NOM I COGNOMS]",
+    name: "Youness Garrouj",
     role: "[PENDENT: ROL DINS L’EQUIP]",
-    bio: "Afegiu aquí una breu presentació de l’integrant i la seva tasca en el projecte.",
+    bio: "[PENDENT: BIOGRAFIA BREU I TASCA EN EL PROJECTE]",
   },
   {
     number: "03",
-    name: "[PENDENT: NOM I COGNOMS]",
+    name: "Ilyass Atrar",
     role: "[PENDENT: ROL DINS L’EQUIP]",
-    bio: "Afegiu aquí una breu presentació de l’integrant i la seva tasca en el projecte.",
-  },
-  {
-    number: "04",
-    name: "[PENDENT: NOM I COGNOMS]",
-    role: "[PENDENT: ROL DINS L’EQUIP]",
-    bio: "Afegiu aquí una breu presentació de l’integrant i la seva tasca en el projecte.",
+    bio: "[PENDENT: BIOGRAFIA BREU I TASCA EN EL PROJECTE]",
   },
 ] as const;
 

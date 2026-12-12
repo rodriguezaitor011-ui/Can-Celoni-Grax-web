@@ -264,12 +264,12 @@ function App() {
               number="03"
               eyebrow="El nostre projecte · Equip"
               title={<>Les persones darrere<br />de cada petit gran pas.</>}
-              description="Aquest espai presentarà qui som i com repartim les tasques. Les targetes següents són provisionals i no representen una composició confirmada de l’equip."
+              description="Aquest espai presentarà qui som i com repartim les tasques. Les tres targetes següents mostren els integrants; els rols i biografies encara són provisionals."
             />
 
             <div className="provisional-notice" data-reveal>
               <Icon name="plus" size={18} />
-              Informació pendent · Substituïu les targetes pels integrants reals, els seus rols i una breu descripció.
+              Informació pendent · Substituïu els rols i biografies dels tres integrants i afegiu les seves fotos.
             </div>
 
             <div className="team-grid">

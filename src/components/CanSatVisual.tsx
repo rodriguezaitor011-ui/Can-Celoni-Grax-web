@@ -29,9 +29,17 @@ export function CanSatVisual() {
           <circle cx="467" cy="113" r="1.5" />
           <circle cx="487" cy="364" r="1.25" />
           <circle cx="96" cy="418" r="1.25" />
+          <circle cx="155" cy="95" r="1" />
+          <circle cx="410" cy="480" r="1.25" />
+          <circle cx="320" cy="85" r="1" />
+          <circle cx="85" cy="510" r="1.25" />
+          <circle cx="520" cy="210" r="1" />
           <path d="M112 93v12m-6-6h12" stroke="#8c8c8c" strokeWidth="1" />
           <path d="M446 466v12m-6-6h12" stroke="#8c8c8c" strokeWidth="1" />
         </g>
+
+        {/* Extra faint orbit for depth */}
+        <ellipse cx="280" cy="320" rx="195" ry="195" fill="none" stroke="#2a2a2a" strokeWidth="0.75" strokeDasharray="3 6" />
 
         <g className="visual-assembly">
           <path d="M125 154C145 55 415 55 435 154c-48-18-89-18-155 0-65-18-107-18-155 0Z" fill="url(#chute)" />
