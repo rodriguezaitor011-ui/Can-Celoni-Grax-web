@@ -53,7 +53,7 @@ export async function createCanSatScene(
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.42;
   renderer.domElement.style.width = "100%";
   renderer.domElement.style.height = "100%";
   renderer.domElement.style.display = "block";
@@ -61,44 +61,57 @@ export async function createCanSatScene(
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
+
+  // Entorn d'estudi procedural: dona reflexos i lluentor de render als metalls.
+  const environmentMap = createStudioEnvironment(renderer);
+  if (environmentMap) {
+    scene.environment = environmentMap;
+    scene.environmentIntensity = mobile ? 1.0 : 1.12;
+  }
+
   const camera = new THREE.PerspectiveCamera(29, 1, 0.08, 30);
   camera.position.set(0.46, 0.86, 4.9);
   camera.lookAt(0, 0.62, 0);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2a2a, 0.38));
-  const key = new THREE.DirectionalLight(0xffffff, mobile ? 1.35 : 1.7);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.32));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x555555, 0.45));
+  const key = new THREE.DirectionalLight(0xffffff, mobile ? 2 : 2.5);
   key.position.set(2.6, 3.4, 2.4);
   scene.add(key);
-  if (!mobile) {
-    const fill = new THREE.DirectionalLight(0xd8d8d8, 0.38);
-    fill.position.set(-2.4, 1.1, -1.6);
-    scene.add(fill);
-  }
+  const fill = new THREE.DirectionalLight(0xffffff, mobile ? 0.7 : 0.85);
+  fill.position.set(-2.8, 1.4, 1.8);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffffff, mobile ? 1.15 : 1.65);
+  rim.position.set(-1.6, 3.2, -3.4);
+  scene.add(rim);
 
   const geometries: THREE.BufferGeometry[] = [];
   const materials: THREE.Material[] = [];
   const textures: THREE.Texture[] = [];
 
   const metal = new THREE.MeshStandardMaterial({
-    color: 0xd4d4d2,
-    metalness: 0.86,
-    roughness: 0.26,
+    color: 0xe8e8e6,
+    metalness: 0.88,
+    roughness: 0.19,
+    envMapIntensity: 1.5,
   });
   const metalDark = new THREE.MeshStandardMaterial({
-    color: 0x6e6e6c,
-    metalness: 0.62,
-    roughness: 0.46,
+    color: 0x828280,
+    metalness: 0.7,
+    roughness: 0.34,
+    envMapIntensity: 1.15,
   });
   const lidMaterial = new THREE.MeshStandardMaterial({
-    color: 0xeeeeec,
-    metalness: 0.82,
-    roughness: 0.22,
+    color: 0xfafaf8,
+    metalness: 0.85,
+    roughness: 0.15,
+    envMapIntensity: 1.8,
   });
   const cordMaterial = new THREE.MeshStandardMaterial({
-    color: 0xf2f2f0,
-    metalness: 0.15,
-    roughness: 0.55,
+    color: 0xfbfbf9,
+    metalness: 0.2,
+    roughness: 0.45,
+    envMapIntensity: 1.4,
   });
   materials.push(metal, metalDark, lidMaterial, cordMaterial);
 
@@ -207,7 +220,7 @@ export async function createCanSatScene(
 
   const canopy = new THREE.Group();
   assembly.add(canopy);
-  const panelColors = [0xf7f7f5, 0xcfcfcd, 0x9e9e9c, 0xe4e4e2];
+  const panelColors = [0xffffff, 0xe9e9e7, 0xc7c7c5, 0xf4f4f2];
   const sector = (Math.PI * 2) / panelCount;
   for (let i = 0; i < panelCount; i += 1) {
     const gap = 0.05;
@@ -227,8 +240,9 @@ export async function createCanSatScene(
       track(
         new THREE.MeshStandardMaterial({
           color: panelColors[i % panelColors.length],
-          roughness: 0.92,
-          metalness: 0.02,
+          roughness: 0.72,
+          metalness: 0.04,
+          envMapIntensity: 1.15,
           side: THREE.DoubleSide,
         }),
         materials,
@@ -484,6 +498,7 @@ export async function createCanSatScene(
       geometries.forEach((geometry) => geometry.dispose());
       materials.forEach((material) => material.dispose());
       textures.forEach((texture) => texture.dispose());
+      environmentMap?.dispose();
       renderer.dispose();
     },
   };
@@ -492,6 +507,69 @@ export async function createCanSatScene(
 function track<T>(item: T, list: T[]) {
   list.push(item);
   return item;
+}
+
+/**
+ * Genera un entorn d'estudi equirectangular (cel blanc, softboxes i terra fosc)
+ * i el converteix a PMREM. Sense fitxers externs: tot es dibuixa en un canvas.
+ */
+function createStudioEnvironment(renderer: THREE.WebGLRenderer) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = 512;
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+
+  const sky = context.createLinearGradient(0, 0, 0, 256);
+  sky.addColorStop(0, "#ffffff");
+  sky.addColorStop(0.7, "#f4f4f2");
+  sky.addColorStop(1, "#c8c8c6");
+  context.fillStyle = sky;
+  context.fillRect(0, 0, canvas.width, 256);
+
+  const floor = context.createLinearGradient(0, 256, 0, canvas.height);
+  floor.addColorStop(0, "#8a8a88");
+  floor.addColorStop(0.25, "#2e2e2e");
+  floor.addColorStop(1, "#050505");
+  context.fillStyle = floor;
+  context.fillRect(0, 256, canvas.width, 256);
+
+  context.save();
+  context.filter = "blur(18px)";
+
+  // Softboxes verticals: els reflexos principals del metall.
+  context.fillStyle = "rgba(255, 255, 255, 0.98)";
+  for (const [x, width, height] of [
+    [110, 110, 300],
+    [365, 70, 260],
+    [655, 130, 280],
+    [920, 80, 240],
+  ]) {
+    context.fillRect(x - width / 2, 246 - height / 2, width, height);
+  }
+
+  // Franges fosques: donen contorn i profunditat al cilindre.
+  context.fillStyle = "rgba(8, 8, 8, 0.9)";
+  for (const [x, width] of [
+    [240, 72],
+    [520, 96],
+    [790, 66],
+  ]) {
+    context.fillRect(x - width / 2, 70, width, 360);
+  }
+
+  context.restore();
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.mapping = THREE.EquirectangularReflectionMapping;
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const environment = pmrem.fromEquirectangular(texture).texture;
+  texture.dispose();
+  pmrem.dispose();
+  return environment;
 }
 
 async function loadBrandTexture(): Promise<THREE.Texture> {

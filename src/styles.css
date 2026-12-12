@@ -393,11 +393,25 @@ code {
   position: relative;
   min-height: 100svh;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   padding: calc(var(--header-h) + 64px) 0 96px;
-  background: var(--night);
+  background-color: var(--night);
+  background-image: url("/images/hero-luna-2400.jpg");
+  background-position: center;
+  background-size: cover;
   color: var(--paper);
   overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(5, 5, 5, 0.62) 0%, rgba(5, 5, 5, 0.06) 32%, rgba(5, 5, 5, 0.02) 60%, rgba(5, 5, 5, 0.8) 100%),
+    linear-gradient(90deg, rgba(5, 5, 5, 0) 34%, rgba(5, 5, 5, 0.28) 68%, rgba(5, 5, 5, 0.52) 100%);
+  pointer-events: none;
 }
 
 .hero-grid-pattern {
@@ -412,31 +426,22 @@ code {
   pointer-events: none;
 }
 
-.hero-glow {
-  position: absolute;
-  width: 58vw;
-  height: 58vw;
-  max-width: 850px;
-  max-height: 850px;
-  right: -18%;
-  top: -28%;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
 .hero-layout {
   position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 0.84fr) minmax(360px, 1.16fr);
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+  align-items: flex-start;
 }
 
 .hero-copy {
+  grid-column: 2;
   position: relative;
   z-index: 3;
+  width: 100%;
+  max-width: 620px;
   min-width: 0;
+  justify-self: end;
 }
 
 .hero-eyebrow {
@@ -460,17 +465,48 @@ code {
 
 .hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.65rem, 5.35vw, 5.65rem);
+  font-size: clamp(2.6rem, 4.2vw, 4.4rem);
   line-height: 0.92;
   letter-spacing: -0.065em;
   font-weight: 700;
   text-transform: uppercase;
-  margin: 1.65rem 0 1.8rem;
+  margin: 1.4rem 0 0;
   white-space: nowrap;
 }
 
 .hero-name-accent {
   color: var(--accent);
+}
+
+.hero-tagline {
+  margin-top: 1.25rem;
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.55vw, 1.4rem);
+  line-height: 1.4;
+  color: #e0e0e0;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 2.2rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  transition: border-color 0.2s ease, gap 0.2s ease;
+}
+
+.hero-cta:hover {
+  border-color: var(--white);
+  gap: 1rem;
 }
 
 .hero-lead {
@@ -499,56 +535,6 @@ code {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 2.25rem;
-}
-
-.hero-facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 520px;
-  margin-top: 2.25rem;
-  border-top: 1px solid var(--line-dark);
-  border-bottom: 1px solid var(--line-dark);
-}
-
-.hero-facts > div {
-  padding: 1.1rem 1rem 1.1rem 0;
-}
-
-.hero-facts > div + div {
-  border-left: 1px solid var(--line-dark);
-  padding-left: 1.25rem;
-}
-
-.hero-facts dt {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #c8c8c8;
-}
-
-.hero-facts dd {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.35rem;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 0.88rem;
-  color: var(--paper);
-}
-
-.hero-facts .pending-dot {
-  width: 5px;
-  height: 5px;
-  color: #929292;
-}
-
-/* --- Il·lustració --- */
-
-.hero-art {
-  position: relative;
-  min-width: 0;
 }
 
 .cansat-visual {
@@ -648,26 +634,8 @@ code {
   color: #c8c8c8;
 }
 
-.hero-variables {
-  display: none;
-}
-
 .cansat-stage__callouts-hidden {
   display: none;
-}
-
-.hero-variables li {
-  min-height: 42px;
-  display: flex;
-  align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  padding: 0.45rem 0.7rem;
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #f2f2f0;
 }
 
 .cansat-stage {
@@ -778,6 +746,7 @@ code {
   position: absolute;
   left: 50%;
   bottom: 25px;
+  z-index: 3;
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
@@ -786,8 +755,9 @@ code {
   font-size: 0.62rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #c2c2c2;
+  color: #e6e6e6;
   text-decoration: none;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
   transition: color 0.2s ease;
 }
 
@@ -2267,26 +2237,41 @@ a.contact-email:hover {
     color: var(--white);
   }
 
-  .hero-layout {
-    grid-template-columns: 1fr;
-    gap: 4rem;
+  .hero {
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + 56px);
+    padding-bottom: 110px;
+    background-image: url("/images/hero-luna-1600.jpg");
+    background-position: 68% center;
   }
 
-  .hero {
-    min-height: auto;
+  .hero::before {
+    background:
+      linear-gradient(180deg, rgba(5, 5, 5, 0.5) 0%, rgba(5, 5, 5, 0.22) 40%, rgba(5, 5, 5, 0.8) 100%),
+      linear-gradient(90deg, rgba(5, 5, 5, 0.12), rgba(5, 5, 5, 0.42));
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .hero-copy {
+    grid-column: auto;
+    max-width: 620px;
+    justify-self: start;
   }
 
   .hero h1 {
-    font-size: clamp(3.5rem, 9vw, 6rem);
+    font-size: clamp(3rem, 9.4vw, 4.6rem);
   }
 
   .hero-lead {
     max-width: 34ch;
   }
 
-  .hero-art {
-    width: min(100%, 560px);
-    margin-inline: auto;
+  .scroll-cue {
+    display: none;
   }
 
   .cansat-stage__frame {
@@ -2294,13 +2279,8 @@ a.contact-email:hover {
     min-height: 380px;
   }
 
-  .cansat-callouts,
-  .hero-variables {
+  .cansat-callouts {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .scroll-cue {
-    display: none;
   }
 
   .section-heading {
@@ -2366,6 +2346,19 @@ a.contact-email:hover {
   }
 }
 
+@media (max-width: 980px) and (max-height: 560px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 40px);
+    padding-bottom: 72px;
+  }
+
+  .hero::before {
+    background:
+      linear-gradient(180deg, rgba(5, 5, 5, 0.58) 0%, rgba(5, 5, 5, 0.34) 60%, rgba(5, 5, 5, 0.82) 100%),
+      linear-gradient(90deg, rgba(5, 5, 5, 0.4), rgba(5, 5, 5, 0.08));
+  }
+}
+
 @media (max-width: 640px) {
   :root {
     --header-h: 68px;
@@ -2394,12 +2387,9 @@ a.contact-email:hover {
   }
 
   .hero {
-    padding-top: calc(var(--header-h) + 48px);
-    padding-bottom: 72px;
-  }
-
-  .hero-layout {
-    gap: 3.5rem;
+    padding-top: calc(var(--header-h) + 44px);
+    padding-bottom: 100px;
+    background-position: 72% center;
   }
 
   .hero-eyebrow {
@@ -2413,9 +2403,19 @@ a.contact-email:hover {
   }
 
   .hero h1 {
-    font-size: clamp(2.25rem, 10.4vw, 4rem);
+    font-size: clamp(2.35rem, 10.8vw, 3.4rem);
     letter-spacing: -0.07em;
-    margin: 1.4rem 0 1.6rem;
+    margin: 1.15rem 0 0;
+  }
+
+  .hero-tagline {
+    margin-top: 1rem;
+    max-width: 24ch;
+    font-size: 1.05rem;
+  }
+
+  .hero-cta {
+    margin-top: 1.8rem;
   }
 
   .hero-description {
@@ -2430,45 +2430,12 @@ a.contact-email:hover {
     width: 100%;
   }
 
-  .hero-facts {
-    grid-template-columns: 1fr;
-    margin-top: 2.5rem;
-  }
-
-  .hero-facts > div {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.9rem 0;
-  }
-
-  .hero-facts > div + div {
-    border-left: 0;
-    border-top: 1px solid var(--line-dark);
-    padding-left: 0;
-  }
-
-  .hero-facts dd {
-    margin-top: 0;
-    justify-content: flex-end;
-    text-align: right;
-  }
-
-  .hero-variables {
-    max-width: none;
-  }
-
   .cansat-stage__controls {
     align-items: stretch;
   }
 
   .cansat-stage__action {
     width: 100%;
-  }
-
-  .hero-art {
-    width: calc(100% - 18px);
   }
 
   .visual-coordinate--side {

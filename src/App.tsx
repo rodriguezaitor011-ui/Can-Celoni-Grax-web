@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { CanSatStage } from "./components/CanSatStage";
 import { Header } from "./components/Header";
 import { Icon } from "./components/Icons";
 import { SectionHeading } from "./components/SectionHeading";
@@ -80,8 +79,6 @@ function App() {
 
       <main id="contingut">
         <section className="hero" id="inici" aria-labelledby="hero-title">
-          <div className="hero-grid-pattern" aria-hidden="true" />
-          <div className="hero-glow" aria-hidden="true" />
           <div className="container hero-layout">
             <div className="hero-copy" data-reveal>
               <p className="hero-eyebrow">
@@ -91,40 +88,13 @@ function App() {
               <h1 id="hero-title">
                 <span>canceloni</span><span className="hero-name-accent">.grax</span>
               </h1>
-              <p className="hero-lead">
-                Un petit satèl·lit.<br />
-                <strong>Una gran oportunitat per experimentar.</strong>
+              <p className="hero-tagline">
+                Una missió a escala de llauna.
               </p>
-              <p className="hero-description">
-                Ciència, tecnologia i treball en equip per explorar una missió a escala de llauna i transformar cada mesura en aprenentatge.
-              </p>
-              <div className="hero-actions">
-                <a className="button button--primary" href="#missio">
-                  Explora la missió
-                  <Icon name="arrow" size={19} />
-                </a>
-                <a className="button button--ghost" href="#equip">
-                  Coneix l’equip
-                </a>
-              </div>
-              <dl className="hero-facts" aria-label="Resum del projecte">
-                <div>
-                  <dt>Format</dt>
-                  <dd>Escala de llauna</dd>
-                </div>
-                <div>
-                  <dt>Resultats</dt>
-                  <dd><span className="pending-dot" aria-hidden="true" /> Pendents</dd>
-                </div>
-              </dl>
-              <ul className="hero-variables" aria-label="Variables confirmades">
-                {missionVariables.map((variable) => (
-                  <li key={variable.title}>{variable.title}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="hero-art" data-reveal>
-              <CanSatStage />
+              <a className="hero-cta" href="#missio">
+                Explora la missió
+                <Icon name="arrow" size={19} />
+              </a>
             </div>
           </div>
           <a className="scroll-cue" href="#cansat">
@@ -237,8 +207,8 @@ function App() {
             </div>
 
             <div className="collaborators-grid" data-reveal>
-              {collaborators.map((collaborator) => (
-                <article className="collaborator-bay" key={collaborator.name}>
+              {collaborators.map((collaborator, index) => (
+                <article className="collaborator-bay" key={`${collaborator.name}-${index}`}>
                   <div className="collaborator-bay__frame" aria-hidden="true" />
                   {collaborator.logo && collaborator.url ? (
                     <a href={collaborator.url} target="_blank" rel="noopener noreferrer" className="collaborator-bay__logo-link">
@@ -248,7 +218,7 @@ function App() {
                     <img src={collaborator.logo} alt={collaborator.name} loading="lazy" className="collaborator-bay__logo" />
                   ) : (
                     <div className="collaborator-bay__placeholder">
-                      <span className="mono">COL / {String(collaborators.indexOf(collaborator) + 1).padStart(2, "0")}</span>
+                      <span className="mono">COL / {String(index + 1).padStart(2, "0")}</span>
                       <span className="collaborator-bay__placeholder-text">Espai reservat per al logotip</span>
                     </div>
                   )}
