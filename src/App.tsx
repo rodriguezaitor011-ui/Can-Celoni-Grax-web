@@ -178,6 +178,14 @@ function App() {
               </div>
             </div>
 
+            <a className="section-link" href="/que-es-un-cansat.html" data-reveal>
+              <span>
+                <span className="mono">Pàgina educativa</span>
+                <strong>Què és un CanSat? El recorregut complet</strong>
+              </span>
+              <Icon name="arrow" size={20} />
+            </a>
+
             <div className="mission-types" data-reveal>
               <div className="mission-types__intro">
                 <Icon name="flask" size={28} />
@@ -509,6 +517,7 @@ function App() {
                 <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>
               ))}
               <li><a href="#col·laboradors">Col·laboradors</a></li>
+              <li><a href="/que-es-un-cansat.html">Pàgina educativa</a></li>
             </ul>
           </nav>
           <a className="back-to-top" href="#inici">

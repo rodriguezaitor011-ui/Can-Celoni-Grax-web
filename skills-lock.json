@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "scroll-world": {
+      "commit": "71cc36d3bb150248ae36a2c552f9cbf88802a79c",
+      "computedHash": "ca5e49b821f551c037255c106d807f4ae792da2344a8e18e49a3925f650621d9",
+      "skillPath": "skills/scroll-world/SKILL.md",
+      "source": "oso95/scroll-world",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

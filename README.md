@@ -67,22 +67,36 @@ Tots els continguts editables viuen a **`src/content.ts`**. Els marcadors `[PEND
 
 Quan `src` tingui valor, la targeta mostra la imatge; si no, mostra un marcador.
 
+## Pàgina educativa «Què és un CanSat?»
+
+La subpàgina educativa viu a **`/que-es-un-cansat`** (a Vercel, gràcies a `cleanUrls`) o a **`/que-es-un-cansat.html`**. És una entrada independent de Vite i no modifica el funcionament de la portada.
+
+- Explica el format de llauna, els sensors, el descens i les quatre variables confirmades.
+- El recorregut visual s'activa amb el scroll, però no converteix la resta de la web en una experiència de scroll.
+- Tots els esquemes són **il·lustracions conceptuals** creades per a la web; no són fotografies, mesures ni telemetria. Els resultats del projecte continuen pendents.
+- L'enllaç «Pàgina educativa» de la secció CanSat i del peu de la portada hi porta directament. La subpàgina sempre ofereix «Torna a l'inici».
+
 ## Estructura del projecte
 
 ```
 ├── index.html                  # metadades, títol i punts d'entrada
+├── que-es-un-cansat.html       # entrada de la pàgina educativa
 ├── vercel.json                 # configuració de desplegament a Vercel
 ├── public/
 │   └── favicon.svg
 ├── src/
 │   ├── content.ts              # TOT el contingut editable (equip, galeria, missió…)
-│   ├── App.tsx                 # estructura de les 8 seccions
-│   ├── main.tsx                # arrencada de React
+│   ├── App.tsx                 # estructura de les 8 seccions de la portada
+│   ├── AppCansat.tsx           # pàgina educativa «Què és un CanSat?»
+│   ├── main.tsx                # arrencada de React de la portada
+│   ├── main-cansat.tsx         # arrencada de React de la pàgina educativa
 │   ├── styles.css              # sistema de disseny i estils
+│   ├── cansat-page.css         # estils específics de la pàgina educativa
 │   └── components/
 │       ├── Header.tsx          # navegació (escriptori + menú mòbil accessible)
 │       ├── SectionHeading.tsx  # capçaleres de secció
 │       ├── CanSatVisual.tsx    # il·lustració conceptual (no és el disseny real)
+│       ├── JourneyDiagram.tsx  # esquemes conceptuals del recorregut
 │       └── Icons.tsx           # icones SVG pròpies
 └── RESEARCH.md                 # fonts consultades sobre CanSat (ESA, ESERO)
 ```
