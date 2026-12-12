@@ -90,5 +90,6 @@ Quan `src` tingui valor, la targeta mostra la imatge; si no, mostra un marcador.
 ## Notes
 
 - **Accessibilitat**: HTML semàntic, enllaç per saltar al contingut, `aria-current` a la navegació, `aria-expanded` al menú mòbil, text alternatiu a les imatges, foco visible i animacions desactivades amb `prefers-reduced-motion`.
+- **Model 3D**: la portada pot mostrar un CanSat conceptual fet amb `three` (sense models externs). Es carrega només quan la portada és a prop; en mòbil o amb estalvi de dades cal demanar-lo. Si WebGL no està disponible, es manté la il·lustració SVG. No és el prototip real i no mostra telemetria.
 - **Fonts**: Space Grotesk i DM Sans (Google Fonts). Si no hi ha connexió, es fa servir la pila de sistemes.
 - **Fonts de la informació general**: ESA Education i ESERO Espanya, documentades a `RESEARCH.md` amb data de consulta.

@@ -428,9 +428,9 @@ code {
 .hero-layout {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
+  grid-template-columns: minmax(0, 0.84fr) minmax(360px, 1.16fr);
   align-items: center;
-  gap: 2rem;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 
 .hero-copy {
@@ -503,8 +503,8 @@ code {
 
 .hero-facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 620px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 520px;
   margin-top: 2.25rem;
   border-top: 1px solid var(--line-dark);
   border-bottom: 1px solid var(--line-dark);
@@ -521,10 +521,10 @@ code {
 
 .hero-facts dt {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.62rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #858585;
+  color: #c8c8c8;
 }
 
 .hero-facts dd {
@@ -591,10 +591,10 @@ code {
   position: absolute;
   z-index: 3;
   font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.2em;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #747474;
+  color: #c4c4c4;
 }
 
 .visual-coordinate--top {
@@ -633,18 +633,148 @@ code {
   50% { transform: translate(0, -5px); }
 }
 
-.cansat-visual figcaption {
+.cansat-visual figcaption,
+.cansat-stage figcaption {
   position: relative;
   z-index: 2;
-  max-width: 48ch;
-  margin: 1rem auto 0;
+  max-width: 52ch;
+  margin: 0.85rem auto 0;
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.13em;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
   line-height: 1.6;
   text-transform: uppercase;
-  color: #737373;
+  color: #c8c8c8;
+}
+
+.hero-variables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  max-width: 520px;
+  margin-top: 1.15rem;
+}
+
+.hero-variables li {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 0.45rem 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f2f2f0;
+}
+
+.cansat-stage {
+  position: relative;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.cansat-stage__frame {
+  position: relative;
+  height: min(68vh, 700px);
+  min-height: 520px;
+}
+
+.cansat-stage__fallback,
+.cansat-viewport {
+  position: absolute;
+  inset: 0;
+}
+
+.cansat-stage.is-ready .cansat-stage__fallback {
+  display: none;
+}
+
+.cansat-stage__fallback .cansat-visual {
+  height: 100%;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cansat-stage__fallback .cansat-visual svg {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+}
+
+.cansat-stage__fallback .visual-label,
+.cansat-stage__fallback .visual-coordinate {
+  display: none;
+}
+
+.cansat-viewport {
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.cansat-viewport:active {
+  cursor: grabbing;
+}
+
+.cansat-viewport:focus-visible {
+  outline: 2px solid #d0d0d0;
+  outline-offset: 4px;
+}
+
+.cansat-viewport canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cansat-callouts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.cansat-callouts li {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(5, 5, 5, 0.45);
+  padding: 0.4rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: #f0f0f0;
+}
+
+.cansat-stage__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 0.9rem;
+}
+
+.cansat-stage__action {
+  min-height: 42px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.62rem;
+}
+
+.cansat-stage__hint,
+.cansat-stage__status {
+  flex: 1 1 220px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #c8c8c8;
 }
 
 .scroll-cue {
@@ -656,10 +786,10 @@ code {
   align-items: center;
   gap: 0.65rem;
   font-family: var(--font-mono);
-  font-size: 0.59rem;
-  letter-spacing: 0.18em;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #858585;
+  color: #c2c2c2;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -716,7 +846,7 @@ code {
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.12em;
-  color: #626262;
+  color: #4a4a4a;
 }
 
 .section-heading__meta .eyebrow {
@@ -1233,10 +1363,10 @@ code {
   right: 15px;
   bottom: 13px;
   font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.12em;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #696969;
+  color: #3a3a3a;
 }
 
 .member-card__body {
@@ -1498,7 +1628,7 @@ code {
 .results-empty > .mono {
   position: relative;
   z-index: 1;
-  color: #777777;
+  color: #c4c4c4;
 }
 
 .results-roadmap {
@@ -1544,8 +1674,8 @@ code {
 
 .results-roadmap__note {
   margin-top: 1.4rem;
-  font-size: 0.78rem;
-  color: #6a6a6a;
+  font-size: 0.8rem;
+  color: #444444;
 }
 
 /* ---------- Galeria ---------- */
@@ -1632,18 +1762,18 @@ code {
 
 .gallery-item figcaption span {
   font-family: var(--font-mono);
-  font-size: 0.59rem;
+  font-size: 0.62rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #555555;
+  color: #3f3f3f;
 }
 
 .gallery-item figcaption strong {
   overflow-wrap: anywhere;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #5d5d5d;
-  letter-spacing: 0.035em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #222222;
+  letter-spacing: 0.03em;
 }
 
 /* ---------- Col·laboradors ---------- */
@@ -1678,8 +1808,8 @@ code {
 
 .collaborators-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .collaborator-bay {
@@ -2083,7 +2213,7 @@ a.contact-email:hover {
   .mobile-nav a span:first-child {
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: #747474;
+    color: #c4c4c4;
   }
 
   .mobile-nav a svg {
@@ -2113,8 +2243,18 @@ a.contact-email:hover {
   }
 
   .hero-art {
-    width: min(100%, 500px);
+    width: min(100%, 560px);
     margin-inline: auto;
+  }
+
+  .cansat-stage__frame {
+    height: min(62vw, 480px);
+    min-height: 380px;
+  }
+
+  .cansat-callouts,
+  .hero-variables {
+    grid-template-columns: 1fr 1fr;
   }
 
   .scroll-cue {
@@ -2271,6 +2411,18 @@ a.contact-email:hover {
     margin-top: 0;
     justify-content: flex-end;
     text-align: right;
+  }
+
+  .hero-variables {
+    max-width: none;
+  }
+
+  .cansat-stage__controls {
+    align-items: stretch;
+  }
+
+  .cansat-stage__action {
+    width: 100%;
   }
 
   .hero-art {

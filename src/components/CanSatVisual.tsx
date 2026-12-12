@@ -1,6 +1,12 @@
-export function CanSatVisual() {
+type CanSatVisualProps = {
+  embedded?: boolean;
+};
+
+export function CanSatVisual({ embedded = false }: CanSatVisualProps) {
+  const Tag = embedded ? "div" : "figure";
+
   return (
-    <figure className="cansat-visual">
+    <Tag className="cansat-visual">
       <div className="visual-orbit visual-orbit--outer" aria-hidden="true" />
       <div className="visual-orbit visual-orbit--inner" aria-hidden="true" />
       <span className="visual-coordinate visual-coordinate--top" aria-hidden="true">CANSAT / 01</span>
@@ -79,7 +85,9 @@ export function CanSatVisual() {
           <text x="465" y="540" fill="#e5e5e5" textAnchor="middle" fontSize="11" fontFamily="monospace">GPS</text>
         </g>
       </svg>
-      <figcaption>Il·lustració conceptual · No representa el disseny tècnic del prototip</figcaption>
-    </figure>
+      {!embedded && (
+        <figcaption>Il·lustració conceptual · No representa el disseny tècnic del prototip</figcaption>
+      )}
+    </Tag>
   );
 }

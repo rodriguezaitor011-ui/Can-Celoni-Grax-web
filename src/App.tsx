@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CanSatVisual } from "./components/CanSatVisual";
+import { CanSatStage } from "./components/CanSatStage";
 import { Header } from "./components/Header";
 import { Icon } from "./components/Icons";
 import { SectionHeading } from "./components/SectionHeading";
@@ -113,17 +113,18 @@ function App() {
                   <dd>Escala de llauna</dd>
                 </div>
                 <div>
-                  <dt>El nostre CanSat</dt>
-                  <dd>4 variables</dd>
-                </div>
-                <div>
                   <dt>Resultats</dt>
                   <dd><span className="pending-dot" aria-hidden="true" /> Pendents</dd>
                 </div>
               </dl>
+              <ul className="hero-variables" aria-label="Variables confirmades">
+                {missionVariables.map((variable) => (
+                  <li key={variable.title}>{variable.title}</li>
+                ))}
+              </ul>
             </div>
             <div className="hero-art" data-reveal>
-              <CanSatVisual />
+              <CanSatStage />
             </div>
           </div>
           <a className="scroll-cue" href="#cansat">
