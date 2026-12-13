@@ -78,12 +78,12 @@ export const missionVariables: MissionVariable[] = [
   {
     icon: "altitude",
     title: "Altitud",
-    description: "Alçada durant el recorregut. [PENDENT: explicar com s’obté].",
+    description: "Alçada durant el recorregut, calculada a partir de la pressió atmosfèrica amb un altímetre baromètric.",
   },
   {
     icon: "location",
     title: "Ubicació",
-    description: "Posició del CanSat. [PENDENT: detallar el sistema utilitzat].",
+    description: "Posició del CanSat, obtinguda amb un receptor GPS durant tot el descens.",
   },
 ];
 

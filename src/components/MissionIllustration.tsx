@@ -251,7 +251,7 @@ export function MissionIllustration() {
       <g className="mi-title" textAnchor="middle">
         <text x="165" y="396">Captura d’imatges</text>
         <text x="480" y="396">Reconstrucció del relleu</text>
-        <text x="795" y="396">Possibles rutes d’escorrentia</text>
+        <text x="795" y="396">Possibles rutes per a inundacions</text>
       </g>
 
       {/* Nota */}
