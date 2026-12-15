@@ -518,6 +518,24 @@ function App() {
           <p>Informació general basada en fonts de l’ESA i ESERO Espanya · Consulta: desembre de 2026.</p>
           <p>Versió informativa · Sense telemetria en viu</p>
         </div>
+        <div className="container footer-social">
+          <ul aria-label="Xarxes socials">
+            <li>
+              <a href="https://www.instagram.com/canceloni.grax/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de canceloni.grax">
+                <Icon name="instagram" size={20} />
+                <span>Instagram</span>
+                <span className="sr-only">(S’obre en una finestra nova)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@cancelonigrax3" target="_blank" rel="noopener noreferrer" aria-label="TikTok de canceloni.grax">
+                <Icon name="tiktok" size={20} />
+                <span>TikTok</span>
+                <span className="sr-only">(S’obre en una finestra nova)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </footer>
     </>
   );
