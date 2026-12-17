@@ -38,25 +38,26 @@ vercel            # desplegament de prova
 vercel --prod     # desplegament a producció
 ```
 
-## Contingut pendent i com editar-lo
+## Contingut i com editar-lo
 
-Tot el contingut editable i localitzat viu a **`src/i18n/messages.ts`**, amb dues versions —català (`ca`) i castellà (`es`)— dins de l'objecte `messages`. Els marcadors `[PENDENT: ...]` i `[AFEGIU ...]` indiquen informació provisional que cal substituir (en totes dues llengües). La web no inventa dades: no hi ha xifres, noms ni telemetria simulada. Només el correu de contacte es manté a `src/content.ts`, perquè no depèn de l'idioma.
+Tot el contingut editable i localitzat viu a **`src/i18n/messages.ts`**, amb tres versions —català (`ca`), castellà (`es`) i anglès (`en`)— dins de l'objecte `messages`. La web no inventa dades: no hi ha xifres, noms ni telemetria simulada. Només el correu de contacte es manté a `src/content.ts`, perquè no depèn de l'idioma.
 
 ### Pasos ràpids
 
 | Què vols canviar | On es fa |
 | --- | --- |
-| Correu de contacte | `contactEmail` a `src/content.ts` (si queda buit, la web mostra un marcador i no crea cap enllaç `mailto`) |
-| Integrants de l'equip | `teamMembers` a `src/i18n/messages.ts` (nom, rol i bio, a `ca` i `es`) |
+| Correu de contacte | `contactEmail` a `src/content.ts` |
+| Integrants de l'equip | `teamMembers` a `src/i18n/messages.ts` (nom, rol i bio, a `ca`, `es` i `en`) |
 | Detalls del disseny | `designSystems` a `src/i18n/messages.ts` |
-| Objectius de missió | Secció `missio` a `src/App.tsx` + `missionVariables` a `messages.ts` |
+| Foto del disseny | desa-la a `public/images/disseny-01.jpg` (o canvia `src` i `alt` a `src/App.tsx`) |
+| Empreses i resultats | de moment mostren «Pròximament» (`collaboratorsComingSoon` i `resultsComingSoon` a `messages.ts`) |
 | Fotos de la galeria | desa-les a `public/images/` i omple `src` i `alt` a `galleryItems` |
 | Metadades per compartir | `<title>` i etiquetes `og:*` a `index.html` (valor per defecte en català); l'idioma actiu les actualitza en temps d'execució |
 
 ### Afegir una foto a la galeria
 
 ```ts
-// src/i18n/messages.ts (a les dues entrades: ca i es)
+// src/i18n/messages.ts (a les tres entrades: ca, es i en)
 {
   category: "Llançament",
   title: "El coet just abans de l'enlairament",

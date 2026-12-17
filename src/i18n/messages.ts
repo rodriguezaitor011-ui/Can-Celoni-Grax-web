@@ -35,12 +35,6 @@ export interface TeamMember {
 export interface DesignSystem {
   icon: IconName;
   title: string;
-  text: string;
-}
-
-export interface PendingResult {
-  title: string;
-  text: string;
 }
 
 export interface GalleryItem {
@@ -51,20 +45,13 @@ export interface GalleryItem {
   featured?: boolean;
 }
 
-export interface Collaborator {
-  name: string;
-  contribution: string | null;
-  logo: string | null;
-  url: string | null;
-}
-
 export interface JourneyStage {
   id: string;
   index: string;
   eyebrow: string;
   title: string;
   text: string;
-  extra: string;
+  extra?: string;
   tags: string[];
   caption: string;
 }
@@ -93,9 +80,7 @@ export interface Messages {
   secondaryMission: SecondaryMission;
   teamMembers: TeamMember[];
   designSystems: DesignSystem[];
-  pendingResults: PendingResult[];
   galleryItems: GalleryItem[];
-  collaborators: Collaborator[];
 
   home: {
     skipLink: string;
@@ -136,7 +121,7 @@ export interface Messages {
     collaboratorsEyebrow: string;
     collaboratorsTitle: string;
     collaboratorsDescription: string;
-    collaboratorPlaceholder: string;
+    collaboratorsComingSoon: string;
 
     missionEyebrow: string;
     missionTitleLead: string;
@@ -156,33 +141,22 @@ export interface Messages {
     designEyebrow: string;
     designTitle: string;
     designDescription: string;
-    designImageMono: string;
-    designImagePlaceholder: string;
+    designImageAlt: string;
     designImageCaption: string;
     designSystemPrefix: string;
 
     resultsEyebrow: string;
     resultsTitle: string;
-    resultsDescription: string;
-    resultsPending: string;
-    resultsNoData: string;
-    resultsNoDataText: string;
-    resultsStatusMono: string;
-    resultsRoadmapTag: string;
-    resultsRoadmapNote: string;
+    resultsComingSoon: string;
 
     galleryEyebrow: string;
     galleryTitle: string;
     galleryDescription: string;
-    galleryImagePending: string;
-    galleryPendingAria: string;
     galleryMonoPrefix: string;
 
     contactEyebrow: string;
     contactTitle: string;
     contactText: string;
-    contactPending: string;
-    contactPendingHelp: string;
 
     footerTagline: string;
     footerSchoolLabel: string;
@@ -239,7 +213,6 @@ export interface Messages {
     projectCardTag: string;
     projectCardTitle: string;
     projectCardText: string;
-    projectCardNote: string;
     projectCardLink: string;
 
     journeyEyebrow: string;
@@ -258,9 +231,6 @@ export interface Messages {
     noteCard2Tag: string;
     noteCard2Title: string;
     noteCard2Items: string[];
-    pendingDesign: string;
-    pendingDescent: string;
-    pendingResults: string;
     sourcesAriaLabel: string;
     sourcesLabel: string;
     sourcesDate: string;
@@ -315,7 +285,6 @@ export interface Messages {
     journeyDescentCanSat: string;
     journeyDescentBottom: string;
     journeyDataLabel: string;
-    journeyDataBottom: string;
     journeySensorRows: { code: string; label: string }[];
     journeyDataRows: { code: string; label: string }[];
 
@@ -501,85 +470,60 @@ const ca: Messages = {
     {
       icon: "structure",
       title: "Estructura i protecció",
-      text: "[PENDENT: materials, dimensions, distribució interna i sistema de protecció].",
     },
     {
       icon: "chip",
       title: "Electrònica i sensors",
-      text: "[PENDENT: microcontrolador, sensors, connexions i programari].",
     },
     {
       icon: "energy",
       title: "Energia i comunicacions",
-      text: "[PENDENT: alimentació, autonomia, antena i sistema de comunicació].",
     },
     {
       icon: "parachute",
       title: "Descens i recuperació",
-      text: "[PENDENT: sistema d’aterratge, proves i mètode de recuperació].",
-    },
-  ],
-
-  pendingResults: [
-    {
-      title: "Dades de vol",
-      text: "S’afegiran quan hi hagi dades reals verificades.",
-    },
-    {
-      title: "Gràfiques i anàlisi",
-      text: "Espai reservat per visualitzar i interpretar les mesures.",
-    },
-    {
-      title: "Conclusions",
-      text: "Reservat per explicar els aprenentatges i els resultats de la missió.",
     },
   ],
 
   galleryItems: [
     {
       category: "Equip",
-      title: "[PENDENT: FOTO DE L’EQUIP]",
+      title: "",
       src: null,
       alt: "",
       featured: true,
     },
     {
       category: "Disseny",
-      title: "[PENDENT: IMATGE DEL DISSENY]",
+      title: "",
       src: null,
       alt: "",
     },
     {
       category: "Procés",
-      title: "[PENDENT: FOTO DEL MUNTATGE]",
+      title: "",
       src: null,
       alt: "",
     },
     {
       category: "Proves",
-      title: "[PENDENT: FOTO DE LES PROVES]",
+      title: "",
       src: null,
       alt: "",
     },
     {
       category: "Llançament",
-      title: "[PENDENT: FOTO DEL LLANÇAMENT]",
+      title: "",
       src: null,
       alt: "",
       featured: true,
     },
     {
       category: "Missió",
-      title: "[PENDENT: FOTO DE LA RECUPERACIÓ]",
+      title: "",
       src: null,
       alt: "",
     },
-  ],
-
-  collaborators: [
-    { name: "[PENDENT: NOM DE L’EMPRESA]", contribution: null, logo: null, url: null },
-    { name: "[PENDENT: NOM DE L’EMPRESA]", contribution: null, logo: null, url: null },
-    { name: "[PENDENT: NOM DE L’EMPRESA]", contribution: null, logo: null, url: null },
   ],
 
   home: {
@@ -626,7 +570,7 @@ const ca: Messages = {
     collaboratorsEyebrow: "XARXA DE SUPORT",
     collaboratorsTitle: "Estació de Terra",
     collaboratorsDescription: "Empreses i institucions que donen suport a canceloni.grax.",
-    collaboratorPlaceholder: "Espai reservat per al logotip",
+    collaboratorsComingSoon: "Pròximament",
 
     missionEyebrow: "El nostre projecte · Dades confirmades",
     missionTitleLead: "Quatre variables.",
@@ -649,40 +593,25 @@ const ca: Messages = {
     designEyebrow: "El nostre projecte · Disseny",
     designTitle: "Enginyeria,\npeça a peça.",
     designDescription:
-      "Una guia de contingut per explicar el prototip quan el disseny estigui documentat. Les categories no descriuen encara cap solució tècnica confirmada.",
-    designImageMono: "IMATGE 01 · PENDENT",
-    designImagePlaceholder: "[AFEGIU UNA VISTA EXPLOTADA O UNA FOTO DEL PROTOTIP]",
-    designImageCaption:
-      "Imatge pendent · Afegiu una llegenda amb la vista i els elements que s’hi mostren.",
+      "Una visió general dels sistemes que componen el nostre CanSat.",
+    designImageAlt: "Fotografia del prototip del CanSat",
+    designImageCaption: "Prototip del CanSat",
     designSystemPrefix: "Sistema {n}",
 
     resultsEyebrow: "El nostre projecte · Resultats",
     resultsTitle: "Primer, la missió.\nDesprés, les conclusions.",
-    resultsDescription:
-      "Els resultats estan pendents. No publiquem xifres, gràfiques ni telemetria fins que disposem de dades reals i verificades.",
-    resultsPending: "Resultats pendents",
-    resultsNoData: "Sense dades publicades",
-    resultsNoDataText:
-      "Quan existeixin resultats, aquí hi trobareu les dades, la metodologia d’anàlisi i les conclusions de l’equip.",
-    resultsStatusMono: "ESTAT / PENDENT DE RESULTATS",
-    resultsRoadmapTag: "Pendent",
-    resultsRoadmapNote: "Cap valor d’aquesta secció és una simulació de telemetria.",
+    resultsComingSoon: "Pròximament",
 
     galleryEyebrow: "El nostre projecte · Galeria",
     galleryTitle: "La missió,\ntambé en imatges.",
     galleryDescription:
-      "Un espai per documentar el treball de l’equip, l’evolució del disseny i el llançament. Totes les imatges són pendents d’afegir.",
-    galleryImagePending: "Imatge pendent",
-    galleryPendingAria: "Imatge pendent: {category}",
+      "Un espai per documentar el treball de l’equip, l’evolució del disseny i el llançament.",
     galleryMonoPrefix: "GAL / {n}",
 
     contactEyebrow: "07 · Contacte",
     contactTitle: "Vols saber-ne més?\nParlem.",
     contactText:
       "Per qualsevol pregunta sobre canceloni.grax, aquest serà el nostre punt de contacte.",
-    contactPending: "[PENDENT: CORREU DE CONTACTE]",
-    contactPendingHelp:
-      "Per activar el correu, substituïu el valor de contactEmail a src/content.ts.",
 
     footerTagline: "Ciència i tecnologia a escala de llauna.",
     footerSchoolLabel: "Centre educatiu",
@@ -744,9 +673,7 @@ const ca: Messages = {
     projectCardTag: "El nostre projecte",
     projectCardTitle: "Quatre variables confirmades",
     projectCardText:
-      "De moment, el CanSat de canceloni.grax recull aquestes quatre variables. No hi ha resultats ni valors publicats.",
-    projectCardNote:
-      "El disseny, el sistema de descens i els resultats encara estan pendents de documentar.",
+      "De moment, el CanSat de canceloni.grax recull aquestes quatre variables.",
     projectCardLink: "Veure la missió del projecte",
 
     journeyEyebrow: "Recorregut · Il·lustracions conceptuals",
@@ -775,11 +702,7 @@ const ca: Messages = {
       "Tots els esquemes d’aquesta pàgina són dibuixos vectorials creats per a la web.",
       "No són fotografies, renders del prototip ni captures de telemetria.",
       "No mostren mesures, dimensions ni components reals del nostre CanSat.",
-      "El disseny, el sistema de descens i els resultats encara estan pendents.",
     ],
-    pendingDesign: "Disseny tècnic · Pendent",
-    pendingDescent: "Sistema de descens · Pendent",
-    pendingResults: "Resultats i mesures · Pendents",
     sourcesAriaLabel: "Fonts de la informació general",
     sourcesLabel: "Fonts contrastades",
     sourcesDate: "Consulta · 10.12.2026",
@@ -815,7 +738,6 @@ const ca: Messages = {
         eyebrow: "Els sensors",
         title: "Sensors per llegir l’entorn.",
         text: "Durant el descens, el CanSat recull dades del seu entorn. En el nostre projecte, les variables confirmades són temperatura, pressió, altitud i ubicació.",
-        extra: "Els sensors i el disseny tècnic concret encara s’han de documentar; aquesta pàgina no els inventa.",
         tags: ["Temperatura", "Pressió", "Altitud", "Ubicació"],
         caption:
           "Il·lustració conceptual de les quatre variables confirmades. No representa sensors ni connexions reals.",
@@ -837,10 +759,9 @@ const ca: Messages = {
         eyebrow: "Les dades",
         title: "Dades per entendre el vol.",
         text: "Les mesures es poden transmetre per ràdio i analitzar després del vol per extreure’n conclusions. Al nostre projecte, les dades corresponen a les quatre variables confirmades.",
-        extra: "Encara no hi ha resultats ni valors publicats. Aquesta pàgina no mostra xifres, gràfiques ni telemetria simulada.",
-        tags: ["Transmissió per ràdio", "Anàlisi posterior", "Sense resultats publicats"],
+        tags: ["Transmissió per ràdio", "Anàlisi posterior"],
         caption:
-          "Il·lustració conceptual del registre de dades. Les caselles buides indiquen que encara no hi ha valors publicats.",
+          "Il·lustració conceptual del registre de dades.",
       },
     ],
   },
@@ -875,7 +796,7 @@ const ca: Messages = {
       "Esquema conceptual del volum de llauna i els subsistemes essencials.",
       "Esquema conceptual de les quatre variables confirmades del projecte.",
       "Esquema conceptual del descens amb paracaigudes.",
-      "Esquema conceptual de les quatre variables registrades, sense valors.",
+      "Esquema conceptual de les quatre variables registrades.",
     ],
     journeyFormatEnergy: "ENERGIA",
     journeyFormatSensors: "SENSORS",
@@ -888,7 +809,6 @@ const ca: Messages = {
     journeyDescentCanSat: "CANSAT",
     journeyDescentBottom: "MESURA DURANT EL DESCENS",
     journeyDataLabel: "4 VARIABLES CONFIRMADES",
-    journeyDataBottom: "SENSE VALORS PUBLICATS",
     journeySensorRows: sensorRowsCa,
     journeyDataRows: dataRowsCa,
 
@@ -1033,85 +953,60 @@ const es: Messages = {
     {
       icon: "structure",
       title: "Estructura y protección",
-      text: "[PENDIENTE: materiales, dimensiones, distribución interna y sistema de protección].",
     },
     {
       icon: "chip",
       title: "Electrónica y sensores",
-      text: "[PENDIENTE: microcontrolador, sensores, conexiones y software].",
     },
     {
       icon: "energy",
       title: "Energía y comunicaciones",
-      text: "[PENDIENTE: alimentación, autonomía, antena y sistema de comunicación].",
     },
     {
       icon: "parachute",
       title: "Descenso y recuperación",
-      text: "[PENDIENTE: sistema de aterrizaje, pruebas y método de recuperación].",
-    },
-  ],
-
-  pendingResults: [
-    {
-      title: "Datos de vuelo",
-      text: "Se añadirán cuando haya datos reales verificados.",
-    },
-    {
-      title: "Gráficas y análisis",
-      text: "Espacio reservado para visualizar e interpretar las mediciones.",
-    },
-    {
-      title: "Conclusiones",
-      text: "Reservado para explicar los aprendizajes y los resultados de la misión.",
     },
   ],
 
   galleryItems: [
     {
       category: "Equipo",
-      title: "[PENDIENTE: FOTO DEL EQUIPO]",
+      title: "",
       src: null,
       alt: "",
       featured: true,
     },
     {
       category: "Diseño",
-      title: "[PENDIENTE: IMAGEN DEL DISEÑO]",
+      title: "",
       src: null,
       alt: "",
     },
     {
       category: "Proceso",
-      title: "[PENDIENTE: FOTO DEL MONTAJE]",
+      title: "",
       src: null,
       alt: "",
     },
     {
       category: "Pruebas",
-      title: "[PENDIENTE: FOTO DE LAS PRUEBAS]",
+      title: "",
       src: null,
       alt: "",
     },
     {
       category: "Lanzamiento",
-      title: "[PENDIENTE: FOTO DEL LANZAMIENTO]",
+      title: "",
       src: null,
       alt: "",
       featured: true,
     },
     {
       category: "Misión",
-      title: "[PENDIENTE: FOTO DE LA RECUPERACIÓN]",
+      title: "",
       src: null,
       alt: "",
     },
-  ],
-
-  collaborators: [
-    { name: "[PENDIENTE: NOMBRE DE LA EMPRESA]", contribution: null, logo: null, url: null },
-    { name: "[PENDIENTE: NOMBRE DE LA EMPRESA]", contribution: null, logo: null, url: null },
-    { name: "[PENDIENTE: NOMBRE DE LA EMPRESA]", contribution: null, logo: null, url: null },
   ],
 
   home: {
@@ -1158,7 +1053,7 @@ const es: Messages = {
     collaboratorsEyebrow: "RED DE APOYO",
     collaboratorsTitle: "Estación de Tierra",
     collaboratorsDescription: "Empresas e instituciones que apoyan a canceloni.grax.",
-    collaboratorPlaceholder: "Espacio reservado para el logotipo",
+    collaboratorsComingSoon: "Próximamente",
 
     missionEyebrow: "Nuestro proyecto · Datos confirmados",
     missionTitleLead: "Cuatro variables.",
@@ -1181,40 +1076,25 @@ const es: Messages = {
     designEyebrow: "Nuestro proyecto · Diseño",
     designTitle: "Ingeniería,\npieza a pieza.",
     designDescription:
-      "Una guía de contenido para explicar el prototipo cuando el diseño esté documentado. Las categorías no describen todavía ninguna solución técnica confirmada.",
-    designImageMono: "IMAGEN 01 · PENDIENTE",
-    designImagePlaceholder: "[AÑADE UNA VISTA EXPLOTADA O UNA FOTO DEL PROTOTIPO]",
-    designImageCaption:
-      "Imagen pendiente · Añade una leyenda con la vista y los elementos que se muestran.",
+      "Una visión general de los sistemas que componen nuestro CanSat.",
+    designImageAlt: "Fotografía del prototipo del CanSat",
+    designImageCaption: "Prototipo del CanSat",
     designSystemPrefix: "Sistema {n}",
 
     resultsEyebrow: "Nuestro proyecto · Resultados",
     resultsTitle: "Primero, la misión.\nDespués, las conclusiones.",
-    resultsDescription:
-      "Los resultados están pendientes. No publicamos cifras, gráficas ni telemetría hasta que dispongamos de datos reales y verificados.",
-    resultsPending: "Resultados pendientes",
-    resultsNoData: "Sin datos publicados",
-    resultsNoDataText:
-      "Cuando existan resultados, aquí encontrarás los datos, la metodología de análisis y las conclusiones del equipo.",
-    resultsStatusMono: "ESTADO / PENDIENTE DE RESULTADOS",
-    resultsRoadmapTag: "Pendiente",
-    resultsRoadmapNote: "Ningún valor de esta sección es una simulación de telemetría.",
+    resultsComingSoon: "Próximamente",
 
     galleryEyebrow: "Nuestro proyecto · Galería",
     galleryTitle: "La misión,\ntambién en imágenes.",
     galleryDescription:
-      "Un espacio para documentar el trabajo del equipo, la evolución del diseño y el lanzamiento. Todas las imágenes están pendientes de añadir.",
-    galleryImagePending: "Imagen pendiente",
-    galleryPendingAria: "Imagen pendiente: {category}",
+      "Un espacio para documentar el trabajo del equipo, la evolución del diseño y el lanzamiento.",
     galleryMonoPrefix: "GAL / {n}",
 
     contactEyebrow: "07 · Contacto",
     contactTitle: "¿Quieres saber más?\nHablemos.",
     contactText:
       "Para cualquier pregunta sobre canceloni.grax, este será nuestro punto de contacto.",
-    contactPending: "[PENDIENTE: CORREO DE CONTACTO]",
-    contactPendingHelp:
-      "Para activar el correo, sustituye el valor de contactEmail en src/content.ts.",
 
     footerTagline: "Ciencia y tecnología a escala de lata.",
     footerSchoolLabel: "Centro educativo",
@@ -1276,9 +1156,7 @@ const es: Messages = {
     projectCardTag: "Nuestro proyecto",
     projectCardTitle: "Cuatro variables confirmadas",
     projectCardText:
-      "Por el momento, el CanSat de canceloni.grax recoge estas cuatro variables. No hay resultados ni valores publicados.",
-    projectCardNote:
-      "El diseño, el sistema de descenso y los resultados todavía están pendientes de documentar.",
+      "Por el momento, el CanSat de canceloni.grax recoge estas cuatro variables.",
     projectCardLink: "Ver la misión del proyecto",
 
     journeyEyebrow: "Recorrido · Ilustraciones conceptuales",
@@ -1307,11 +1185,7 @@ const es: Messages = {
       "Todos los esquemas de esta página son dibujos vectoriales creados para la web.",
       "No son fotografías, renders del prototipo ni capturas de telemetría.",
       "No muestran medidas, dimensiones ni componentes reales de nuestro CanSat.",
-      "El diseño, el sistema de descenso y los resultados todavía están pendientes.",
     ],
-    pendingDesign: "Diseño técnico · Pendiente",
-    pendingDescent: "Sistema de descenso · Pendiente",
-    pendingResults: "Resultados y medidas · Pendientes",
     sourcesAriaLabel: "Fuentes de la información general",
     sourcesLabel: "Fuentes contrastadas",
     sourcesDate: "Consulta · 10.12.2026",
@@ -1347,7 +1221,6 @@ const es: Messages = {
         eyebrow: "Los sensores",
         title: "Sensores para leer el entorno.",
         text: "Durante el descenso, el CanSat recoge datos de su entorno. En nuestro proyecto, las variables confirmadas son temperatura, presión, altitud y ubicación.",
-        extra: "Los sensores y el diseño técnico concreto todavía deben documentarse; esta página no los inventa.",
         tags: ["Temperatura", "Presión", "Altitud", "Ubicación"],
         caption:
           "Ilustración conceptual de las cuatro variables confirmadas. No representa sensores ni conexiones reales.",
@@ -1369,10 +1242,9 @@ const es: Messages = {
         eyebrow: "Los datos",
         title: "Datos para entender el vuelo.",
         text: "Las medidas se pueden transmitir por radio y analizar después del vuelo para extraer conclusiones. En nuestro proyecto, los datos corresponden a las cuatro variables confirmadas.",
-        extra: "Todavía no hay resultados ni valores publicados. Esta página no muestra cifras, gráficas ni telemetría simulada.",
-        tags: ["Transmisión por radio", "Análisis posterior", "Sin resultados publicados"],
+        tags: ["Transmisión por radio", "Análisis posterior"],
         caption:
-          "Ilustración conceptual del registro de datos. Las casillas vacías indican que todavía no hay valores publicados.",
+          "Ilustración conceptual del registro de datos.",
       },
     ],
   },
@@ -1407,7 +1279,7 @@ const es: Messages = {
       "Esquema conceptual del volumen de lata y los subsistemas esenciales.",
       "Esquema conceptual de las cuatro variables confirmadas del proyecto.",
       "Esquema conceptual del descenso con paracaídas.",
-      "Esquema conceptual de las cuatro variables registradas, sin valores.",
+      "Esquema conceptual de las cuatro variables registradas.",
     ],
     journeyFormatEnergy: "ENERGÍA",
     journeyFormatSensors: "SENSORES",
@@ -1420,7 +1292,6 @@ const es: Messages = {
     journeyDescentCanSat: "CANSAT",
     journeyDescentBottom: "MEDICIÓN DURANTE EL DESCENSO",
     journeyDataLabel: "4 VARIABLES CONFIRMADAS",
-    journeyDataBottom: "SIN VALORES PUBLICADOS",
     journeySensorRows: sensorRowsEs,
     journeyDataRows: dataRowsEs,
 
@@ -1565,85 +1436,60 @@ const en: Messages = {
     {
       icon: "structure",
       title: "Structure and protection",
-      text: "[PENDING: materials, dimensions, internal layout and protection system].",
     },
     {
       icon: "chip",
       title: "Electronics and sensors",
-      text: "[PENDING: microcontroller, sensors, connections and software].",
     },
     {
       icon: "energy",
       title: "Power and communications",
-      text: "[PENDING: power supply, autonomy, antenna and communication system].",
     },
     {
       icon: "parachute",
       title: "Descent and recovery",
-      text: "[PENDING: landing system, tests and recovery method].",
-    },
-  ],
-
-  pendingResults: [
-    {
-      title: "Flight data",
-      text: "They will be added once there is verified real data.",
-    },
-    {
-      title: "Charts and analysis",
-      text: "Space reserved to visualise and interpret the measurements.",
-    },
-    {
-      title: "Conclusions",
-      text: "Reserved to explain the lessons learned and the mission results.",
     },
   ],
 
   galleryItems: [
     {
       category: "Team",
-      title: "[PENDING: TEAM PHOTO]",
+      title: "",
       src: null,
       alt: "",
       featured: true,
     },
     {
       category: "Design",
-      title: "[PENDING: DESIGN IMAGE]",
+      title: "",
       src: null,
       alt: "",
     },
     {
       category: "Process",
-      title: "[PENDING: ASSEMBLY PHOTO]",
+      title: "",
       src: null,
       alt: "",
     },
     {
       category: "Tests",
-      title: "[PENDING: TEST PHOTO]",
+      title: "",
       src: null,
       alt: "",
     },
     {
       category: "Launch",
-      title: "[PENDING: LAUNCH PHOTO]",
+      title: "",
       src: null,
       alt: "",
       featured: true,
     },
     {
       category: "Mission",
-      title: "[PENDING: RECOVERY PHOTO]",
+      title: "",
       src: null,
       alt: "",
     },
-  ],
-
-  collaborators: [
-    { name: "[PENDING: COMPANY NAME]", contribution: null, logo: null, url: null },
-    { name: "[PENDING: COMPANY NAME]", contribution: null, logo: null, url: null },
-    { name: "[PENDING: COMPANY NAME]", contribution: null, logo: null, url: null },
   ],
 
   home: {
@@ -1690,7 +1536,7 @@ const en: Messages = {
     collaboratorsEyebrow: "SUPPORT NETWORK",
     collaboratorsTitle: "Ground Station",
     collaboratorsDescription: "Companies and institutions that support canceloni.grax.",
-    collaboratorPlaceholder: "Space reserved for the logo",
+    collaboratorsComingSoon: "Coming soon",
 
     missionEyebrow: "Our project · Confirmed data",
     missionTitleLead: "Four variables.",
@@ -1713,40 +1559,25 @@ const en: Messages = {
     designEyebrow: "Our project · Design",
     designTitle: "Engineering,\npiece by piece.",
     designDescription:
-      "A content guide to explain the prototype once the design is documented. The categories do not describe any confirmed technical solution yet.",
-    designImageMono: "IMAGE 01 · PENDING",
-    designImagePlaceholder: "[ADD AN EXPLODED VIEW OR A PHOTO OF THE PROTOTYPE]",
-    designImageCaption:
-      "Image pending · Add a caption with the view and the elements shown.",
+      "An overview of the systems that make up our CanSat.",
+    designImageAlt: "Photo of the CanSat prototype",
+    designImageCaption: "CanSat prototype",
     designSystemPrefix: "System {n}",
 
     resultsEyebrow: "Our project · Results",
     resultsTitle: "First the mission.\nThen the conclusions.",
-    resultsDescription:
-      "The results are pending. We do not publish figures, charts or telemetry until we have real, verified data.",
-    resultsPending: "Results pending",
-    resultsNoData: "No data published",
-    resultsNoDataText:
-      "Once there are results, you will find the data, the analysis methodology and the team's conclusions here.",
-    resultsStatusMono: "STATUS / RESULTS PENDING",
-    resultsRoadmapTag: "Pending",
-    resultsRoadmapNote: "No value in this section is a telemetry simulation.",
+    resultsComingSoon: "Coming soon",
 
     galleryEyebrow: "Our project · Gallery",
     galleryTitle: "The mission,\nin pictures too.",
     galleryDescription:
-      "A space to document the team's work, the evolution of the design and the launch. All images are still to be added.",
-    galleryImagePending: "Image pending",
-    galleryPendingAria: "Image pending: {category}",
+      "A space to document the team's work, the evolution of the design and the launch.",
     galleryMonoPrefix: "GAL / {n}",
 
     contactEyebrow: "07 · Contact",
     contactTitle: "Want to know more?\nLet's talk.",
     contactText:
       "For any question about canceloni.grax, this will be our point of contact.",
-    contactPending: "[PENDING: CONTACT EMAIL]",
-    contactPendingHelp:
-      "To enable the email, replace the value of contactEmail in src/content.ts.",
 
     footerTagline: "Science and technology at can scale.",
     footerSchoolLabel: "Educational centre",
@@ -1808,9 +1639,7 @@ const en: Messages = {
     projectCardTag: "Our project",
     projectCardTitle: "Four confirmed variables",
     projectCardText:
-      "For now, the canceloni.grax CanSat collects these four variables. There are no published results or values yet.",
-    projectCardNote:
-      "The design, the descent system and the results are still to be documented.",
+      "For now, the canceloni.grax CanSat collects these four variables.",
     projectCardLink: "See the project mission",
 
     journeyEyebrow: "Journey · Conceptual illustrations",
@@ -1839,11 +1668,7 @@ const en: Messages = {
       "All the diagrams on this page are vector drawings created for the web.",
       "They are not photographs, renders of the prototype or telemetry captures.",
       "They do not show real measurements, dimensions or components of our CanSat.",
-      "The design, the descent system and the results are still pending.",
     ],
-    pendingDesign: "Technical design · Pending",
-    pendingDescent: "Descent system · Pending",
-    pendingResults: "Results and measurements · Pending",
     sourcesAriaLabel: "Sources of general information",
     sourcesLabel: "Verified sources",
     sourcesDate: "Checked · 10.12.2026",
@@ -1879,7 +1704,6 @@ const en: Messages = {
         eyebrow: "The sensors",
         title: "Sensors to read the environment.",
         text: "During the descent, the CanSat collects data from its surroundings. In our project, the confirmed variables are temperature, pressure, altitude and location.",
-        extra: "The sensors and the exact technical design still have to be documented; this page does not invent them.",
         tags: ["Temperature", "Pressure", "Altitude", "Location"],
         caption:
           "Conceptual illustration of the four confirmed variables. It does not represent real sensors or connections.",
@@ -1901,10 +1725,9 @@ const en: Messages = {
         eyebrow: "The data",
         title: "Data to understand the flight.",
         text: "The measurements can be transmitted by radio and analysed after the flight to draw conclusions. In our project, the data corresponds to the four confirmed variables.",
-        extra: "There are no published results or values yet. This page does not show figures, charts or simulated telemetry.",
-        tags: ["Radio transmission", "Later analysis", "No published results"],
+        tags: ["Radio transmission", "Later analysis"],
         caption:
-          "Conceptual illustration of the data log. The empty boxes indicate that there are no published values yet.",
+          "Conceptual illustration of the data log.",
       },
     ],
   },
@@ -1939,7 +1762,7 @@ const en: Messages = {
       "Conceptual diagram of the can volume and its essential subsystems.",
       "Conceptual diagram of the four confirmed variables of the project.",
       "Conceptual diagram of the descent with a parachute.",
-      "Conceptual diagram of the four recorded variables, without values.",
+      "Conceptual diagram of the four recorded variables.",
     ],
     journeyFormatEnergy: "ENERGY",
     journeyFormatSensors: "SENSORS",
@@ -1952,7 +1775,6 @@ const en: Messages = {
     journeyDescentCanSat: "CANSAT",
     journeyDescentBottom: "MEASUREMENT DURING DESCENT",
     journeyDataLabel: "4 CONFIRMED VARIABLES",
-    journeyDataBottom: "NO PUBLISHED VALUES",
     journeySensorRows: sensorRowsEn,
     journeyDataRows: dataRowsEn,
 

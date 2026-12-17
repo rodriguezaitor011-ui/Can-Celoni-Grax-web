@@ -170,12 +170,6 @@ function DataDiagram({ c }: { c: C }) {
           <rect x="432" y={row.y + 3} width="18" height="18" fill="none" stroke="#737373" />
         </g>
       ))}
-      <g fill="none" stroke="#5f5f5f">
-        <rect x="170" y="456" width="180" height="34" />
-      </g>
-      <text x="260" y="478" textAnchor="middle" className="diagram-text diagram-text--dim">
-        {c.journeyDataBottom}
-      </text>
     </>
   );
 }

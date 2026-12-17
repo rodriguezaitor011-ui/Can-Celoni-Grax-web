@@ -84,16 +84,13 @@ function App() {
     secondaryMission,
     teamMembers,
     designSystems,
-    pendingResults,
     galleryItems,
-    collaborators,
     researchSources,
     home,
   } = messages;
 
   const activeSection = useSectionTracking(navItems);
   useRevealAnimations();
-  const hasContactEmail = contactEmail.trim().length > 0;
 
   return (
     <>
@@ -229,30 +226,8 @@ function App() {
               </div>
             </div>
 
-            <div className="collaborators-grid" data-reveal>
-              {collaborators.map((collaborator, index) => (
-                <article className="collaborator-bay" key={`${collaborator.name}-${index}`}>
-                  <div className="collaborator-bay__frame" aria-hidden="true" />
-                  {collaborator.logo && collaborator.url ? (
-                    <a href={collaborator.url} target="_blank" rel="noopener noreferrer" className="collaborator-bay__logo-link">
-                      <img src={collaborator.logo} alt={collaborator.name} loading="lazy" className="collaborator-bay__logo" />
-                    </a>
-                  ) : collaborator.logo ? (
-                    <img src={collaborator.logo} alt={collaborator.name} loading="lazy" className="collaborator-bay__logo" />
-                  ) : (
-                    <div className="collaborator-bay__placeholder">
-                      <span className="mono">COL / {String(index + 1).padStart(2, "0")}</span>
-                      <span className="collaborator-bay__placeholder-text">{home.collaboratorPlaceholder}</span>
-                    </div>
-                  )}
-                  <div className="collaborator-bay__body">
-                    <h3>{collaborator.name}</h3>
-                    {collaborator.contribution && (
-                      <p className="collaborator-bay__contribution">{collaborator.contribution}</p>
-                    )}
-                  </div>
-                </article>
-              ))}
+            <div className="coming-soon" data-reveal>
+              <strong>{home.collaboratorsComingSoon}</strong>
             </div>
           </div>
         </section>
@@ -370,14 +345,9 @@ function App() {
             />
 
             <div className="design-layout">
-              <figure className="design-image-placeholder" data-reveal>
-                <div className="placeholder-crosshair" aria-hidden="true">
-                  <span /><span />
-                  <div className="design-placeholder__shape"><Icon name="structure" size={58} /></div>
-                </div>
-                <div className="design-image-placeholder__label">
-                  <span className="mono">{home.designImageMono}</span>
-                  <strong>{home.designImagePlaceholder}</strong>
+              <figure className="design-image" data-reveal>
+                <div className="design-image__media">
+                  <img src="/images/disseny-01.jpg" alt={home.designImageAlt} loading="lazy" />
                 </div>
                 <figcaption>{home.designImageCaption}</figcaption>
               </figure>
@@ -389,7 +359,6 @@ function App() {
                     <div>
                       <span className="mono">{fmt(home.designSystemPrefix, { n: String(index + 1).padStart(2, "0") })}</span>
                       <h3>{system.title}</h3>
-                      <p>{system.text}</p>
                     </div>
                   </article>
                 ))}
@@ -405,36 +374,11 @@ function App() {
               number="05"
               eyebrow={home.resultsEyebrow}
               title={<Lines text={home.resultsTitle} />}
-              description={home.resultsDescription}
             />
 
-            <div className="results-layout">
-              <div className="results-empty" data-reveal>
-                <div className="results-empty__status">
-                  <span className="status-dot" aria-hidden="true" />
-                  {home.resultsPending}
-                </div>
-                <div className="results-empty__center">
-                  <Icon name="flask" size={38} />
-                  <strong>{home.resultsNoData}</strong>
-                  <p>{home.resultsNoDataText}</p>
-                </div>
-                <span className="mono">{home.resultsStatusMono}</span>
-              </div>
-
-              <div className="results-roadmap" data-reveal>
-                {pendingResults.map((item, index) => (
-                  <article key={item.title}>
-                    <span className="results-roadmap__number">{String(index + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h3>{item.title}</h3>
-                      <p>{item.text}</p>
-                    </div>
-                    <span className="tag">{home.resultsRoadmapTag}</span>
-                  </article>
-                ))}
-                <p className="results-roadmap__note">{home.resultsRoadmapNote}</p>
-              </div>
+            <div className="coming-soon coming-soon--large" data-reveal>
+              <Icon name="flask" size={40} />
+              <strong>{home.resultsComingSoon}</strong>
             </div>
           </div>
         </section>
@@ -456,17 +400,16 @@ function App() {
                     {item.src ? (
                       <img src={item.src} alt={item.alt} loading="lazy" />
                     ) : (
-                      <div className="gallery-placeholder" role="img" aria-label={fmt(home.galleryPendingAria, { category: item.category })}>
+                      <div className="gallery-placeholder" role="img" aria-label={item.category}>
                         <span className="gallery-placeholder__corners" aria-hidden="true" />
                         <Icon name="image" size={34} />
-                        <span>{home.galleryImagePending}</span>
                         <span className="mono">{fmt(home.galleryMonoPrefix, { n: String(index + 1).padStart(2, "0") })}</span>
                       </div>
                     )}
                   </div>
                   <figcaption>
                     <span>{item.category}</span>
-                    <strong>{item.title}</strong>
+                    {item.title && <strong>{item.title}</strong>}
                   </figcaption>
                 </figure>
               ))}
@@ -484,18 +427,9 @@ function App() {
             <div className="contact-card">
               <Icon name="mail" size={30} />
               <p>{home.contactText}</p>
-              {hasContactEmail ? (
-                <a className="contact-email" href={`mailto:${contactEmail}`}>
-                  {contactEmail}<Icon name="arrow" size={24} />
-                </a>
-              ) : (
-                <div className="contact-email contact-email--pending">
-                  <span>{home.contactPending}</span>
-                </div>
-              )}
-              {!hasContactEmail && (
-                <small>{home.contactPendingHelp}</small>
-              )}
+              <a className="contact-email" href={`mailto:${contactEmail}`}>
+                {contactEmail}<Icon name="arrow" size={24} />
+              </a>
             </div>
           </div>
         </section>

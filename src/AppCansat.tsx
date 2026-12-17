@@ -210,9 +210,6 @@ function AppCansat() {
                     </li>
                   ))}
                 </ul>
-                <p className="edu-project-card__note">
-                  {cansat.projectCardNote}
-                </p>
                 <a href="/#missio">
                   {cansat.projectCardLink}
                   <Icon name="arrow" size={18} />
@@ -272,7 +269,7 @@ function AppCansat() {
                     </p>
                     <h3>{stage.title}</h3>
                     <p className="journey-step__text">{stage.text}</p>
-                    <p className="journey-step__extra">{stage.extra}</p>
+                    {stage.extra && <p className="journey-step__extra">{stage.extra}</p>}
                     <ul className="journey-step__tags" aria-label={cansat.journeyTagsAria}>
                       {stage.tags.map((tag) => (
                         <li className="tag" key={tag}>{tag}</li>
@@ -326,12 +323,6 @@ function AppCansat() {
                   ))}
                 </ul>
               </article>
-            </div>
-
-            <div className="edu-pending" data-reveal>
-              <span>{cansat.pendingDesign}</span>
-              <span>{cansat.pendingDescent}</span>
-              <span>{cansat.pendingResults}</span>
             </div>
 
             <aside className="sources" aria-label={cansat.sourcesAriaLabel} data-reveal>
