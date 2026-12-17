@@ -1,23 +1,27 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Header } from "./components/Header";
 import { Icon } from "./components/Icons";
 import { MissionIllustration } from "./components/MissionIllustration";
 import { SectionHeading } from "./components/SectionHeading";
-import {
-  canSatSteps,
-  contactEmail,
-  designSystems,
-  collaborators,
-  galleryItems,
-  missionVariables,
-  navItems,
-  pendingResults,
-  researchSources,
-  secondaryMission,
-  teamMembers,
-} from "./content";
+import { contactEmail } from "./content";
+import { fmt, useI18n, usePageMeta } from "./i18n";
+import type { NavItem } from "./i18n/messages";
 
-function useSectionTracking() {
+function Lines({ text }: { text: string }) {
+  const parts = text.split("\n");
+  return (
+    <>
+      {parts.map((part, index) => (
+        <Fragment key={index}>
+          {index > 0 && <br />}
+          {part}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+function useSectionTracking(navItems: NavItem[]) {
   const [activeSection, setActiveSection] = useState("inici");
 
   useEffect(() => {
@@ -37,7 +41,7 @@ function useSectionTracking() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [navItems]);
 
   return activeSection;
 }
@@ -70,13 +74,30 @@ function useRevealAnimations() {
 }
 
 function App() {
-  const activeSection = useSectionTracking();
+  const { messages } = useI18n();
+  usePageMeta(messages.meta);
+
+  const {
+    navItems,
+    canSatSteps,
+    missionVariables,
+    secondaryMission,
+    teamMembers,
+    designSystems,
+    pendingResults,
+    galleryItems,
+    collaborators,
+    researchSources,
+    home,
+  } = messages;
+
+  const activeSection = useSectionTracking(navItems);
   useRevealAnimations();
   const hasContactEmail = contactEmail.trim().length > 0;
 
   return (
     <>
-      <a className="skip-link" href="#contingut">Salta al contingut principal</a>
+      <a className="skip-link" href="#contingut">{home.skipLink}</a>
       <Header activeSection={activeSection} />
 
       <main id="contingut">
@@ -85,22 +106,22 @@ function App() {
             <div className="hero-copy" data-reveal>
               <p className="hero-eyebrow">
                 <span className="status-dot" aria-hidden="true" />
-                Projecte CanSat · Ciència a escala
+                {home.heroEyebrow}
               </p>
               <h1 id="hero-title">
                 <span>canceloni</span><span className="hero-name-accent">.grax</span>
               </h1>
               <p className="hero-tagline">
-                Una missió a escala de llauna.
+                {home.heroTagline}
               </p>
               <a className="hero-cta" href="#missio">
-                Explora la missió
+                {home.heroCta}
                 <Icon name="arrow" size={19} />
               </a>
             </div>
           </div>
           <a className="scroll-cue" href="#cansat">
-            <span>Descobreix el projecte</span>
+            <span>{home.scrollCue}</span>
             <Icon name="arrowDown" size={18} />
           </a>
         </section>
@@ -110,27 +131,27 @@ function App() {
             <SectionHeading
               id="cansat-title"
               number="01"
-              eyebrow="Context general · Fonts ESA i ESERO"
-              title={<>Un satèl·lit simulat.<br />Una experiència real.</>}
-              description="Una porta d’entrada pràctica a la ciència i l’enginyeria espacial, amb una missió completa dins del volum i la forma d’una llauna de refresc."
+              eyebrow={home.cansatEyebrow}
+              title={<Lines text={home.cansatTitle} />}
+              description={home.cansatDescription}
             />
 
             <div className="cansat-intro">
               <article className="definition-card" data-reveal>
                 <div className="definition-card__top">
-                  <span className="tag">Definició</span>
-                  <span className="mono">CAN + SATÈL·LIT</span>
+                  <span className="tag">{home.definitionTag}</span>
+                  <span className="mono">{home.definitionMono}</span>
                 </div>
                 <p className="definition-card__statement">
-                  No cal anar a l’òrbita per pensar com un equip espacial.
+                  {home.definitionStatement}
                 </p>
                 <p>
-                  Un CanSat reprodueix els sistemes essencials d’un satèl·lit —energia, sensors i comunicacions— en un format molt petit. L’equip s’encarrega del disseny, la integració, les proves i l’anàlisi de la missió.
+                  {home.definitionParagraph}
                 </p>
                 <dl className="definition-list">
-                  <div><dt>Mida</dt><dd>Volum i forma d’una llauna</dd></div>
-                  <div><dt>Entorn</dt><dd>Descens atmosfèric, no orbital</dd></div>
-                  <div><dt>Finalitat</dt><dd>Experimentar i aprendre</dd></div>
+                  <div><dt>{home.definitionMidaDt}</dt><dd>{home.definitionMidaDd}</dd></div>
+                  <div><dt>{home.definitionEntornDt}</dt><dd>{home.definitionEntornDd}</dd></div>
+                  <div><dt>{home.definitionFinalitatDt}</dt><dd>{home.definitionFinalitatDd}</dd></div>
                 </dl>
               </article>
 
@@ -145,15 +166,15 @@ function App() {
                   </article>
                 ))}
                 <p className="context-note">
-                  L’altitud i el procediment exactes depenen de la convocatòria i de l’organització de cada llançament.
+                  {home.contextNote}
                 </p>
               </div>
             </div>
 
             <a className="section-link" href="/que-es-un-cansat.html" data-reveal>
               <span>
-                <span className="mono">Pàgina educativa</span>
-                <strong>Què és un CanSat? El recorregut complet</strong>
+                <span className="mono">{home.sectionLinkLabel}</span>
+                <strong>{home.sectionLinkTitle}</strong>
               </span>
               <Icon name="arrow" size={20} />
             </a>
@@ -161,25 +182,25 @@ function App() {
             <div className="mission-types" data-reveal>
               <div className="mission-types__intro">
                 <Icon name="flask" size={28} />
-                <p className="eyebrow">En el projecte educatiu de l’ESA</p>
-                <h3>Dues missions,<br />un mateix descens.</h3>
+                <p className="eyebrow">{home.missionTypesIntro}</p>
+                <h3><Lines text={home.missionTypesTitle} /></h3>
               </div>
               <article>
-                <span className="tag tag--dark">Primària · Obligatòria</span>
-                <h4>Mesurar i comunicar</h4>
-                <p>Mesurar la temperatura i la pressió de l’aire i transmetre les dades per ràdio com a mínim una vegada per segon durant el descens.</p>
+                <span className="tag tag--dark">{home.primaryTag}</span>
+                <h4>{home.primaryTitle}</h4>
+                <p>{home.primaryText}</p>
               </article>
               <article>
-                <span className="tag">Secundària · Oberta</span>
-                <h4>Proposar un experiment</h4>
-                <p>Cada equip defineix una missió pròpia amb valor científic, tecnològic o innovador: noves mesures, una demostració tècnica o una altra idea viable.</p>
+                <span className="tag">{home.secondaryTag}</span>
+                <h4>{home.secondaryTitle}</h4>
+                <p>{home.secondaryText}</p>
               </article>
             </div>
 
-            <aside className="sources" aria-label="Fonts de la informació general" data-reveal>
+            <aside className="sources" aria-label={home.sourcesAriaLabel} data-reveal>
               <div>
-                <span className="sources__label">Fonts contrastades</span>
-                <span className="sources__date">Consulta · 10.12.2026</span>
+                <span className="sources__label">{home.sourcesLabel}</span>
+                <span className="sources__date">{home.sourcesDate}</span>
               </div>
               <ul>
                 {researchSources.map((source) => (
@@ -187,7 +208,7 @@ function App() {
                     <a href={source.url} target="_blank" rel="noreferrer">
                       {source.label}
                       <Icon name="external" size={15} />
-                      <span className="sr-only"> (s’obre en una finestra nova)</span>
+                      <span className="sr-only">{home.externalLinkSr}</span>
                     </a>
                   </li>
                 ))}
@@ -200,11 +221,11 @@ function App() {
           <div className="container">
             <div className="section-heading" data-reveal>
               <div className="section-heading__meta">
-                <span className="eyebrow">XARXA DE SUPORT</span>
+                <span className="eyebrow">{home.collaboratorsEyebrow}</span>
               </div>
               <div className="section-heading__content">
-                <h2 id="col·laboradors-title">Estació de Terra</h2>
-                <p>Empreses i institucions que donen suport a canceloni.grax.</p>
+                <h2 id="col·laboradors-title">{home.collaboratorsTitle}</h2>
+                <p>{home.collaboratorsDescription}</p>
               </div>
             </div>
 
@@ -221,7 +242,7 @@ function App() {
                   ) : (
                     <div className="collaborator-bay__placeholder">
                       <span className="mono">COL / {String(index + 1).padStart(2, "0")}</span>
-                      <span className="collaborator-bay__placeholder-text">Espai reservat per al logotip</span>
+                      <span className="collaborator-bay__placeholder-text">{home.collaboratorPlaceholder}</span>
                     </div>
                   )}
                   <div className="collaborator-bay__body">
@@ -242,9 +263,15 @@ function App() {
             <SectionHeading
               id="missio-title"
               number="02"
-              eyebrow="El nostre projecte · Dades confirmades"
-              title={<>Quatre variables.<br /><span className="text-accent">Una missió per descobrir.</span></>}
-              description="El nostre CanSat recull temperatura, pressió, altitud i ubicació. A aquestes quatre variables primàries s’hi afegeix una missió secundària pròpia: reconstruir el relleu del terreny i localitzar possibles rutes d’escorrentia."
+              eyebrow={home.missionEyebrow}
+              title={
+                <>
+                  {home.missionTitleLead}
+                  <br />
+                  <span className="text-accent">{home.missionTitleAccent}</span>
+                </>
+              }
+              description={home.missionDescription}
             />
 
             <div className="variables-grid">
@@ -265,8 +292,8 @@ function App() {
               <div className="secondary-mission__intro">
                 <div className="secondary-mission__status">
                   <Icon name="image" size={25} />
-                  <span>Objectiu de missió</span>
-                  <strong>Missió secundària</strong>
+                  <span>{home.missionObjectiveLabel}</span>
+                  <strong>{home.missionSecondaryLabel}</strong>
                 </div>
                 <div className="secondary-mission__copy">
                   <h3>{secondaryMission.title}</h3>
@@ -279,10 +306,9 @@ function App() {
               <figure className="secondary-mission__figure">
                 <MissionIllustration />
                 <figcaption>
-                  <span className="mono">Il·lustració conceptual</span>
+                  <span className="mono">{home.missionIllustrationMono}</span>
                   <p>
-                    Procés en tres passos: captura d’imatges durant el descens, reconstrucció del relleu per fotogrametria
-                    i localització de possibles rutes d’escorrentia.
+                    {home.missionIllustrationCaption}
                   </p>
                 </figcaption>
               </figure>
@@ -295,9 +321,9 @@ function App() {
             <SectionHeading
               id="equip-title"
               number="03"
-              eyebrow="El nostre projecte · Equip"
-              title={<>Les persones darrere<br />de cada petit gran pas.</>}
-              description="Aquest espai presenta qui som i com repartim les tasques dins l’equip."
+              eyebrow={home.teamEyebrow}
+              title={<Lines text={home.teamTitle} />}
+              description={home.teamDescription}
             />
 
             <div className="team-grid">
@@ -309,7 +335,7 @@ function App() {
                       <img
                         className="member-card__photo"
                         src={member.photo}
-                        alt={`Fotografia de ${member.name}`}
+                        alt={fmt(home.teamPhotoAlt, { name: member.name })}
                         loading="lazy"
                       />
                     ) : (
@@ -318,7 +344,7 @@ function App() {
                           <circle cx="90" cy="56" r="25" />
                           <path d="M45 137c2-33 19-51 45-51s43 18 45 51" />
                         </svg>
-                        <span className="member-card__photo-label">Espai per a una foto</span>
+                        <span className="member-card__photo-label">{home.teamPhotoPlaceholder}</span>
                       </>
                     )}
                   </div>
@@ -338,9 +364,9 @@ function App() {
             <SectionHeading
               id="disseny-title"
               number="04"
-              eyebrow="El nostre projecte · Disseny"
-              title={<>Enginyeria,<br />peça a peça.</>}
-              description="Una guia de contingut per explicar el prototip quan el disseny estigui documentat. Les categories no descriuen encara cap solució tècnica confirmada."
+              eyebrow={home.designEyebrow}
+              title={<Lines text={home.designTitle} />}
+              description={home.designDescription}
             />
 
             <div className="design-layout">
@@ -350,10 +376,10 @@ function App() {
                   <div className="design-placeholder__shape"><Icon name="structure" size={58} /></div>
                 </div>
                 <div className="design-image-placeholder__label">
-                  <span className="mono">IMATGE 01 · PENDENT</span>
-                  <strong>[AFEGIU UNA VISTA EXPLOTADA O UNA FOTO DEL PROTOTIP]</strong>
+                  <span className="mono">{home.designImageMono}</span>
+                  <strong>{home.designImagePlaceholder}</strong>
                 </div>
-                <figcaption>Imatge pendent · Afegiu una llegenda amb la vista i els elements que s’hi mostren.</figcaption>
+                <figcaption>{home.designImageCaption}</figcaption>
               </figure>
 
               <div className="systems-list" data-reveal>
@@ -361,7 +387,7 @@ function App() {
                   <article className="system-item" key={system.title}>
                     <div className="system-item__icon"><Icon name={system.icon} size={25} /></div>
                     <div>
-                      <span className="mono">Sistema {String(index + 1).padStart(2, "0")}</span>
+                      <span className="mono">{fmt(home.designSystemPrefix, { n: String(index + 1).padStart(2, "0") })}</span>
                       <h3>{system.title}</h3>
                       <p>{system.text}</p>
                     </div>
@@ -377,23 +403,23 @@ function App() {
             <SectionHeading
               id="resultats-title"
               number="05"
-              eyebrow="El nostre projecte · Resultats"
-              title={<>Primer, la missió.<br />Després, les conclusions.</>}
-              description="Els resultats estan pendents. No publiquem xifres, gràfiques ni telemetria fins que disposem de dades reals i verificades."
+              eyebrow={home.resultsEyebrow}
+              title={<Lines text={home.resultsTitle} />}
+              description={home.resultsDescription}
             />
 
             <div className="results-layout">
               <div className="results-empty" data-reveal>
                 <div className="results-empty__status">
                   <span className="status-dot" aria-hidden="true" />
-                  Resultats pendents
+                  {home.resultsPending}
                 </div>
                 <div className="results-empty__center">
                   <Icon name="flask" size={38} />
-                  <strong>Sense dades publicades</strong>
-                  <p>Quan existeixin resultats, aquí hi trobareu les dades, la metodologia d’anàlisi i les conclusions de l’equip.</p>
+                  <strong>{home.resultsNoData}</strong>
+                  <p>{home.resultsNoDataText}</p>
                 </div>
-                <span className="mono">ESTAT / PENDENT DE RESULTATS</span>
+                <span className="mono">{home.resultsStatusMono}</span>
               </div>
 
               <div className="results-roadmap" data-reveal>
@@ -404,10 +430,10 @@ function App() {
                       <h3>{item.title}</h3>
                       <p>{item.text}</p>
                     </div>
-                    <span className="tag">Pendent</span>
+                    <span className="tag">{home.resultsRoadmapTag}</span>
                   </article>
                 ))}
-                <p className="results-roadmap__note">Cap valor d’aquesta secció és una simulació de telemetria.</p>
+                <p className="results-roadmap__note">{home.resultsRoadmapNote}</p>
               </div>
             </div>
           </div>
@@ -418,9 +444,9 @@ function App() {
             <SectionHeading
               id="galeria-title"
               number="06"
-              eyebrow="El nostre projecte · Galeria"
-              title={<>La missió,<br />també en imatges.</>}
-              description="Un espai per documentar el treball de l’equip, l’evolució del disseny i el llançament. Totes les imatges són pendents d’afegir."
+              eyebrow={home.galleryEyebrow}
+              title={<Lines text={home.galleryTitle} />}
+              description={home.galleryDescription}
             />
 
             <div className="gallery-grid">
@@ -430,11 +456,11 @@ function App() {
                     {item.src ? (
                       <img src={item.src} alt={item.alt} loading="lazy" />
                     ) : (
-                      <div className="gallery-placeholder" role="img" aria-label={`Imatge pendent: ${item.category}`}>
+                      <div className="gallery-placeholder" role="img" aria-label={fmt(home.galleryPendingAria, { category: item.category })}>
                         <span className="gallery-placeholder__corners" aria-hidden="true" />
                         <Icon name="image" size={34} />
-                        <span>Imatge pendent</span>
-                        <span className="mono">GAL / {String(index + 1).padStart(2, "0")}</span>
+                        <span>{home.galleryImagePending}</span>
+                        <span className="mono">{fmt(home.galleryMonoPrefix, { n: String(index + 1).padStart(2, "0") })}</span>
                       </div>
                     )}
                   </div>
@@ -452,23 +478,23 @@ function App() {
           <div className="contact-orbit" aria-hidden="true" />
           <div className="container contact-layout" data-reveal>
             <div>
-              <p className="eyebrow">07 · Contacte</p>
-              <h2 id="contacte-title">Vols saber-ne més?<br />Parlem.</h2>
+              <p className="eyebrow">{home.contactEyebrow}</p>
+              <h2 id="contacte-title"><Lines text={home.contactTitle} /></h2>
             </div>
             <div className="contact-card">
               <Icon name="mail" size={30} />
-              <p>Per qualsevol pregunta sobre canceloni.grax, aquest serà el nostre punt de contacte.</p>
+              <p>{home.contactText}</p>
               {hasContactEmail ? (
                 <a className="contact-email" href={`mailto:${contactEmail}`}>
                   {contactEmail}<Icon name="arrow" size={24} />
                 </a>
               ) : (
                 <div className="contact-email contact-email--pending">
-                  <span>[PENDENT: CORREU DE CONTACTE]</span>
+                  <span>{home.contactPending}</span>
                 </div>
               )}
               {!hasContactEmail && (
-                <small>Per activar el correu, substituïu el valor de <code>contactEmail</code> a <code>src/content.ts</code>.</small>
+                <small>{home.contactPendingHelp}</small>
               )}
             </div>
           </div>
@@ -479,7 +505,7 @@ function App() {
         <div className="container footer-main">
           <div className="footer-brand">
             <a className="brand" href="#inici"><span>canceloni<span>.grax</span></span></a>
-            <p>Ciència i tecnologia a escala de llauna.</p>
+            <p>{home.footerTagline}</p>
             <a
               className="footer-school"
               href="https://agora.xtec.cat/iepallerola/"
@@ -494,44 +520,44 @@ function App() {
                 loading="lazy"
               />
               <div>
-                <span>Centre educatiu</span>
+                <span>{home.footerSchoolLabel}</span>
                 <strong>Institut Escola Pallerola</strong>
-                <span className="sr-only">(S’obre en una finestra nova)</span>
+                <span className="sr-only">{home.footerSchoolSr}</span>
               </div>
             </a>
           </div>
-          <nav aria-label="Navegació del peu de pàgina">
+          <nav aria-label={home.footerNavAria}>
             <ul>
               {navItems.filter(({ id }) => id !== "inici").map((item) => (
                 <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>
               ))}
-              <li><a href="#col·laboradors">Col·laboradors</a></li>
-              <li><a href="/que-es-un-cansat.html">Pàgina educativa</a></li>
+              <li><a href="#col·laboradors">{home.footerCollaborators}</a></li>
+              <li><a href="/que-es-un-cansat.html">{home.footerEducational}</a></li>
             </ul>
           </nav>
           <a className="back-to-top" href="#inici">
-            Torna a l’inici <span aria-hidden="true">↑</span>
+            {home.footerBackToTop} <span aria-hidden="true">↑</span>
           </a>
         </div>
         <div className="container footer-bottom">
           <p>© {new Date().getFullYear()} canceloni.grax</p>
-          <p>Informació general basada en fonts de l’ESA i ESERO Espanya · Consulta: desembre de 2026.</p>
-          <p>Versió informativa · Sense telemetria en viu</p>
+          <p>{home.footerInfoNote}</p>
+          <p>{home.footerInformative}</p>
         </div>
         <div className="container footer-social">
-          <ul aria-label="Xarxes socials">
+          <ul aria-label={home.footerSocialAria}>
             <li>
               <a href="https://www.instagram.com/canceloni.grax/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de canceloni.grax">
                 <Icon name="instagram" size={20} />
                 <span>Instagram</span>
-                <span className="sr-only">(S’obre en una finestra nova)</span>
+                <span className="sr-only">{home.footerSocialNewWindow}</span>
               </a>
             </li>
             <li>
               <a href="https://www.tiktok.com/@cancelonigrax3" target="_blank" rel="noopener noreferrer" aria-label="TikTok de canceloni.grax">
                 <Icon name="tiktok" size={20} />
                 <span>TikTok</span>
-                <span className="sr-only">(S’obre en una finestra nova)</span>
+                <span className="sr-only">{home.footerSocialNewWindow}</span>
               </a>
             </li>
           </ul>

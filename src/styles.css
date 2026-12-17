@@ -383,6 +383,146 @@ code {
   justify-content: center;
 }
 
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.lang-switcher button {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #8a8a8a;
+  background: transparent;
+  border: none;
+  padding: 0.35rem 0.1rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.lang-switcher button:hover {
+  color: var(--white);
+}
+
+.lang-switcher button.is-active {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.lang-switcher__sep {
+  color: #555555;
+  font-size: 0.65rem;
+  user-select: none;
+}
+
+.lang-switcher__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ---------- Selector d'idioma (pantalla inicial) ---------- */
+
+.lang-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--night);
+  color: var(--paper);
+  overflow-y: auto;
+}
+
+.lang-gate__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 520px;
+}
+
+.lang-gate__brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper);
+  margin: 0 0 2.5rem;
+}
+
+.lang-gate__brand span {
+  color: var(--accent);
+}
+
+.lang-gate__prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0 0 2.5rem;
+}
+
+.lang-gate__prompt span {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+.lang-gate__options {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.lang-gate__options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.05rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-gate__options button:hover,
+.lang-gate__options button:focus-visible {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--night);
+}
+
+.lang-gate__arrow {
+  font-size: 1.1rem;
+  color: var(--accent);
+  transition: color 0.2s ease;
+}
+
+.lang-gate__options button:hover .lang-gate__arrow,
+.lang-gate__options button:focus-visible .lang-gate__arrow {
+  color: var(--night);
+}
+
 .mobile-nav {
   display: none;
 }
@@ -2550,6 +2690,14 @@ a.contact-email:hover {
 
   .header-school {
     display: none;
+  }
+
+  .site-header:not(.edu-header) .header-lang {
+    margin-left: auto;
+  }
+
+  .site-header:not(.edu-header) .menu-toggle {
+    margin-left: 0;
   }
 
   .hero {

@@ -1,52 +1,23 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { CanSatVisual } from "./components/CanSatVisual";
 import { Icon } from "./components/Icons";
 import { JourneyDiagram } from "./components/JourneyDiagram";
 import { SectionHeading } from "./components/SectionHeading";
-import { missionVariables, researchSources } from "./content";
+import { fmt, LanguageSwitcher, useI18n, usePageMeta } from "./i18n";
 
-const journeyStages = [
-  {
-    id: "format",
-    index: "01",
-    eyebrow: "El format",
-    title: "Una llauna amb sistemes de satèl·lit.",
-    text: "El CanSat ocupa el volum i la forma d’una llauna de refresc. A dins s’hi integren els subsistemes essencials —alimentació, sensors i comunicacions— perquè el conjunt pugui funcionar durant el vol.",
-    extra: "No és un satèl·lit orbital: és una simulació educativa que es llança i baixa per l’atmosfera.",
-    tags: ["Volum de llauna", "Alimentació · sensors · comunicacions"],
-    caption: "Esquema conceptual del volum de llauna i els seus subsistemes. No mostra mesures ni components reals.",
-  },
-  {
-    id: "sensors",
-    index: "02",
-    eyebrow: "Els sensors",
-    title: "Sensors per llegir l’entorn.",
-    text: "Durant el descens, el CanSat recull dades del seu entorn. En el nostre projecte, les variables confirmades són temperatura, pressió, altitud i ubicació.",
-    extra: "Els sensors i el disseny tècnic concret encara s’han de documentar; aquesta pàgina no els inventa.",
-    tags: ["Temperatura", "Pressió", "Altitud", "Ubicació"],
-    caption: "Il·lustració conceptual de les quatre variables confirmades. No representa sensors ni connexions reals.",
-  },
-  {
-    id: "descens",
-    index: "03",
-    eyebrow: "El descens",
-    title: "Un descens controlat.",
-    text: "Després de l’alliberament, el CanSat inicia el descens. Un paracaigudes pot frenar la caiguda i aportar estabilitat mentre es prenen les mesures.",
-    extra: "En el format educatiu de l’ESA, es pot enlairar amb un coet fins a prop d’un quilòmetre o alliberar des d’una plataforma, un dron o un globus captiu. Les condicions depenen de cada convocatòria.",
-    tags: ["Descens atmosfèric", "Recuperació"],
-    caption: "Il·lustració conceptual del descens amb paracaigudes. No és una fotografia ni representa el nostre disseny.",
-  },
-  {
-    id: "dades",
-    index: "04",
-    eyebrow: "Les dades",
-    title: "Dades per entendre el vol.",
-    text: "Les mesures es poden transmetre per ràdio i analitzar després del vol per extreure’n conclusions. Al nostre projecte, les dades corresponen a les quatre variables confirmades.",
-    extra: "Encara no hi ha resultats ni valors publicats. Aquesta pàgina no mostra xifres, gràfiques ni telemetria simulada.",
-    tags: ["Transmissió per ràdio", "Anàlisi posterior", "Sense resultats publicats"],
-    caption: "Il·lustració conceptual del registre de dades. Les caselles buides indiquen que encara no hi ha valors publicats.",
-  },
-] as const;
+function Lines({ text }: { text: string }) {
+  const parts = text.split("\n");
+  return (
+    <>
+      {parts.map((part, index) => (
+        <Fragment key={index}>
+          {index > 0 && <br />}
+          {part}
+        </Fragment>
+      ))}
+    </>
+  );
+}
 
 function useRevealAnimations() {
   useEffect(() => {
@@ -104,16 +75,21 @@ function useActiveStage() {
 }
 
 function AppCansat() {
+  const { messages } = useI18n();
+  usePageMeta(messages.metaCansat);
+
+  const { missionVariables, researchSources, cansat } = messages;
+  const journeyStages = cansat.journeyStages;
   const [activeStage] = useActiveStage();
   useRevealAnimations();
 
   return (
     <>
-      <a className="skip-link" href="#contingut">Salta al contingut principal</a>
+      <a className="skip-link" href="#contingut">{cansat.skipLink}</a>
 
       <header className="site-header edu-header">
         <div className="header-inner container">
-          <a className="brand" href="/" aria-label="canceloni.grax, torna a la pàgina principal">
+          <a className="brand" href="/" aria-label={cansat.headerBrandAria}>
             <svg className="brand-symbol" viewBox="0 0 38 38" aria-hidden="true">
               <circle cx="19" cy="19" r="15.5" fill="none" stroke="currentColor" strokeDasharray="2 3" />
               <path d="M14 25V13h10v12Z" fill="currentColor" />
@@ -124,20 +100,22 @@ function AppCansat() {
           </a>
 
           <span className="brand-separator" aria-hidden="true" />
-          <span className="edu-header__label">Pàgina educativa</span>
+          <span className="edu-header__label">{cansat.headerLabel}</span>
 
-          <nav className="desktop-nav edu-nav" aria-label="Navegació de la pàgina">
+          <nav className="desktop-nav edu-nav" aria-label={cansat.headerNavAria}>
             <ul>
-              <li><a href="#definicio">Definició</a></li>
-              <li><a href="#recorregut">Recorregut</a></li>
-              <li><a href="#nota">Nota editorial</a></li>
+              <li><a href="#definicio">{cansat.headerNavDefinicio}</a></li>
+              <li><a href="#recorregut">{cansat.headerNavRecorregut}</a></li>
+              <li><a href="#nota">{cansat.headerNavNota}</a></li>
             </ul>
           </nav>
 
           <a className="edu-back" href="/">
-            Torna a l’inici
+            {cansat.headerBack}
             <Icon name="arrow" size={17} />
           </a>
+
+          <LanguageSwitcher className="header-lang" />
         </div>
       </header>
 
@@ -149,32 +127,34 @@ function AppCansat() {
             <div className="edu-hero__copy" data-reveal>
               <p className="hero-eyebrow">
                 <span className="status-dot" aria-hidden="true" />
-                Pàgina educativa · Context general
+                {cansat.heroEyebrow}
               </p>
               <h1 id="edu-hero-title">
-                Què és<br />
-                <span>un CanSat?</span>
+                {cansat.heroTitleLine1}
+                <br />
+                <span>{cansat.heroTitleLine2}</span>
               </h1>
               <p className="hero-lead">
-                Un satèl·lit en miniatura.<br />
-                <strong>Una missió que cap en una llauna.</strong>
+                {cansat.heroLeadLine1}
+                <br />
+                <strong>{cansat.heroLeadLine2}</strong>
               </p>
               <p className="hero-description">
-                Aquesta guia explica, sense tecnicismes, com funciona un CanSat: el format, els sensors, el descens i les dades. Un recorregut conceptual per entendre el projecte abans de mirar-lo de prop.
+                {cansat.heroDescription}
               </p>
               <div className="hero-actions">
                 <a className="button button--primary" href="#recorregut">
-                  Comença el recorregut
+                  {cansat.heroStart}
                   <Icon name="arrowDown" size={19} />
                 </a>
                 <a className="button button--ghost" href="/">
-                  Torna a l’inici
+                  {cansat.heroBack}
                 </a>
               </div>
-              <ul className="edu-hero__meta" aria-label="Característiques de la pàgina">
-                <li>Format de llauna</li>
-                <li>Descens atmosfèric</li>
-                <li>Il·lustracions conceptuals</li>
+              <ul className="edu-hero__meta" aria-label={cansat.heroMetaAria}>
+                <li>{cansat.heroMeta1}</li>
+                <li>{cansat.heroMeta2}</li>
+                <li>{cansat.heroMeta3}</li>
               </ul>
             </div>
             <div className="edu-hero__art" data-reveal>
@@ -188,39 +168,39 @@ function AppCansat() {
             <SectionHeading
               id="definicio-title"
               number="01"
-              eyebrow="Definició · Fonts ESA i ESERO"
-              title={<>Un satèl·lit simulat.<br />Una experiència real.</>}
-              description="Un CanSat reprodueix els sistemes essencials d’un satèl·lit en un format molt petit. L’equip el dissenya, l’integra, el prova i n’analitza les dades."
+              eyebrow={cansat.definicioEyebrow}
+              title={<Lines text={cansat.definicioTitle} />}
+              description={cansat.definicioDescription}
             />
 
             <div className="edu-definition">
               <article className="definition-card" data-reveal>
                 <div className="definition-card__top">
-                  <span className="tag">Definició</span>
-                  <span className="mono">CAN + SATÈL·LIT</span>
+                  <span className="tag">{cansat.definitionTag}</span>
+                  <span className="mono">{cansat.definitionMono}</span>
                 </div>
                 <p className="definition-card__statement">
-                  Una llauna no és una òrbita.
+                  {cansat.definitionStatement}
                 </p>
                 <p>
-                  Un CanSat és una simulació d’un satèl·lit real, integrada dins del volum i la forma d’una llauna de refresc. No es posa en òrbita: es llança, pren mesures durant el descens i s’analitza després del vol.
+                  {cansat.definitionParagraph1}
                 </p>
                 <p>
-                  El repte consisteix a integrar-hi alimentació, sensors i comunicacions, fer-lo funcionar durant la missió i recuperar-lo per estudiar les dades.
+                  {cansat.definitionParagraph2}
                 </p>
                 <dl className="definition-list">
-                  <div><dt>Mida</dt><dd>Volum i forma d’una llauna</dd></div>
-                  <div><dt>Entorn</dt><dd>Descens atmosfèric, no orbital</dd></div>
-                  <div><dt>Finalitat</dt><dd>Experimentar, mesurar i aprendre</dd></div>
-                  <div><dt>Referència</dt><dd>Repte educatiu de l’ESA i ESERO</dd></div>
+                  <div><dt>{cansat.definitionMidaDt}</dt><dd>{cansat.definitionMidaDd}</dd></div>
+                  <div><dt>{cansat.definitionEntornDt}</dt><dd>{cansat.definitionEntornDd}</dd></div>
+                  <div><dt>{cansat.definitionFinalitatDt}</dt><dd>{cansat.definitionFinalitatDd}</dd></div>
+                  <div><dt>{cansat.definitionReferenciaDt}</dt><dd>{cansat.definitionReferenciaDd}</dd></div>
                 </dl>
               </article>
 
               <aside className="edu-project-card" data-reveal>
-                <span className="tag tag--dark">El nostre projecte</span>
-                <h3>Quatre variables confirmades</h3>
+                <span className="tag tag--dark">{cansat.projectCardTag}</span>
+                <h3>{cansat.projectCardTitle}</h3>
                 <p>
-                  De moment, el CanSat de canceloni.grax recull aquestes quatre variables. No hi ha resultats ni valors publicats.
+                  {cansat.projectCardText}
                 </p>
                 <ul className="edu-variable-list">
                   {missionVariables.map((variable) => (
@@ -231,10 +211,10 @@ function AppCansat() {
                   ))}
                 </ul>
                 <p className="edu-project-card__note">
-                  El disseny, el sistema de descens i els resultats encara estan pendents de documentar.
+                  {cansat.projectCardNote}
                 </p>
                 <a href="/#missio">
-                  Veure la missió del projecte
+                  {cansat.projectCardLink}
                   <Icon name="arrow" size={18} />
                 </a>
               </aside>
@@ -247,12 +227,12 @@ function AppCansat() {
             <SectionHeading
               id="recorregut-title"
               number="02"
-              eyebrow="Recorregut · Il·lustracions conceptuals"
-              title={<>Del format de llauna<br />a les dades.</>}
-              description="Quatre estacions per entendre com funciona un CanSat. Els esquemes són dibuixos conceptuals: no són fotografies ni representen el disseny real del nostre prototip."
+              eyebrow={cansat.journeyEyebrow}
+              title={<Lines text={cansat.journeyTitle} />}
+              description={cansat.journeyDescription}
             />
 
-            <nav className="journey-rail" aria-label="Etapes del recorregut">
+            <nav className="journey-rail" aria-label={cansat.journeyRailAria}>
               {journeyStages.map((stage, index) => (
                 <a
                   key={stage.id}
@@ -272,7 +252,7 @@ function AppCansat() {
                 </div>
                 <figcaption>
                   <span className="mono">
-                    Il·lustració conceptual / {String(activeStage + 1).padStart(2, "0")}
+                    {fmt(cansat.journeyIllustrationMono, { n: String(activeStage + 1).padStart(2, "0") })}
                   </span>
                   <p>{journeyStages[activeStage].caption}</p>
                 </figcaption>
@@ -293,7 +273,7 @@ function AppCansat() {
                     <h3>{stage.title}</h3>
                     <p className="journey-step__text">{stage.text}</p>
                     <p className="journey-step__extra">{stage.extra}</p>
-                    <ul className="journey-step__tags" aria-label="Conceptes clau">
+                    <ul className="journey-step__tags" aria-label={cansat.journeyTagsAria}>
                       {stage.tags.map((tag) => (
                         <li className="tag" key={tag}>{tag}</li>
                       ))}
@@ -304,7 +284,7 @@ function AppCansat() {
                       </div>
                       <figcaption>
                         <span className="mono">
-                          Il·lustració conceptual / {String(index + 1).padStart(2, "0")}
+                          {fmt(cansat.journeyIllustrationMono, { n: String(index + 1).padStart(2, "0") })}
                         </span>
                         <p>{stage.caption}</p>
                       </figcaption>
@@ -321,45 +301,43 @@ function AppCansat() {
             <SectionHeading
               id="nota-title"
               number="03"
-              eyebrow="Nota editorial · Transparència"
-              title={<>Què és real<br />i què és conceptual.</>}
-              description="Aquesta pàgina combina informació general contrastada amb il·lustracions creades per explicar conceptes. No publica mesures, xifres ni resultats del projecte."
+              eyebrow={cansat.notaEyebrow}
+              title={<Lines text={cansat.notaTitle} />}
+              description={cansat.notaDescription}
             />
 
             <div className="edu-note-grid">
               <article className="edu-note-card" data-reveal>
-                <span className="tag">Informació contrastada</span>
-                <h3>Amb fonts</h3>
+                <span className="tag">{cansat.noteCard1Tag}</span>
+                <h3>{cansat.noteCard1Title}</h3>
                 <ul>
-                  <li>Definició general, fases i format del repte: ESA Education i ESERO Espanya.</li>
-                  <li>Subsistemes essencials: alimentació, sensors i comunicacions.</li>
-                  <li>Missió primària de l’ESA: temperatura i pressió transmeses per ràdio almenys una vegada per segon durant el descens.</li>
-                  <li>Variables del nostre projecte: temperatura, pressió, altitud i ubicació, confirmades per l’equip.</li>
+                  {cansat.noteCard1Items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
                 </ul>
               </article>
 
               <article className="edu-note-card" data-reveal>
-                <span className="tag">Il·lustracions conceptuals</span>
-                <h3>Dibuixos, no fotografies</h3>
+                <span className="tag">{cansat.noteCard2Tag}</span>
+                <h3>{cansat.noteCard2Title}</h3>
                 <ul>
-                  <li>Tots els esquemes d’aquesta pàgina són dibuixos vectorials creats per a la web.</li>
-                  <li>No són fotografies, renders del prototip ni captures de telemetria.</li>
-                  <li>No mostren mesures, dimensions ni components reals del nostre CanSat.</li>
-                  <li>El disseny, el sistema de descens i els resultats encara estan pendents.</li>
+                  {cansat.noteCard2Items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
                 </ul>
               </article>
             </div>
 
             <div className="edu-pending" data-reveal>
-              <span>Disseny tècnic · Pendent</span>
-              <span>Sistema de descens · Pendent</span>
-              <span>Resultats i mesures · Pendents</span>
+              <span>{cansat.pendingDesign}</span>
+              <span>{cansat.pendingDescent}</span>
+              <span>{cansat.pendingResults}</span>
             </div>
 
-            <aside className="sources" aria-label="Fonts de la informació general" data-reveal>
+            <aside className="sources" aria-label={cansat.sourcesAriaLabel} data-reveal>
               <div>
-                <span className="sources__label">Fonts contrastades</span>
-                <span className="sources__date">Consulta · 10.12.2026</span>
+                <span className="sources__label">{cansat.sourcesLabel}</span>
+                <span className="sources__date">{cansat.sourcesDate}</span>
               </div>
               <ul>
                 {researchSources.map((source) => (
@@ -367,7 +345,7 @@ function AppCansat() {
                     <a href={source.url} target="_blank" rel="noreferrer">
                       {source.label}
                       <Icon name="external" size={15} />
-                      <span className="sr-only"> (s’obre en una finestra nova)</span>
+                      <span className="sr-only">{cansat.externalLinkSr}</span>
                     </a>
                   </li>
                 ))}
@@ -379,16 +357,16 @@ function AppCansat() {
         <section className="edu-cta" aria-labelledby="edu-cta-title">
           <div className="container edu-cta__layout" data-reveal>
             <div>
-              <p className="eyebrow">Torna al projecte</p>
-              <h2 id="edu-cta-title">La missió continua<br />a la pàgina principal.</h2>
+              <p className="eyebrow">{cansat.ctaEyebrow}</p>
+              <h2 id="edu-cta-title"><Lines text={cansat.ctaTitle} /></h2>
             </div>
             <div className="edu-cta__actions">
               <a className="button button--primary" href="/">
-                Torna a l’inici
+                {cansat.ctaBack}
                 <Icon name="arrow" size={19} />
               </a>
               <a className="button button--ghost" href="/#missio">
-                Veure la missió
+                {cansat.ctaMission}
               </a>
             </div>
           </div>
@@ -397,13 +375,13 @@ function AppCansat() {
 
       <footer className="edu-footer">
         <div className="container edu-footer__inner">
-          <p>© {new Date().getFullYear()} canceloni.grax · Pàgina educativa</p>
-          <nav aria-label="Enllaços de la pàgina educativa">
-            <a href="/">Pàgina principal</a>
-            <a href="/#cansat">Projecte CanSat</a>
-            <a href="/#contacte">Contacte</a>
+          <p>{fmt(cansat.footerCopyright, { year: new Date().getFullYear() })}</p>
+          <nav aria-label={cansat.footerNavAria}>
+            <a href="/">{cansat.footerMain}</a>
+            <a href="/#cansat">{cansat.footerCanSat}</a>
+            <a href="/#contacte">{cansat.footerContact}</a>
           </nav>
-          <p>Il·lustracions conceptuals · Sense dades reals</p>
+          <p>{cansat.footerNote}</p>
         </div>
       </footer>
     </>

@@ -3,6 +3,11 @@
  * Tres passos: captura d’imatges → reconstrucció del relleu → rutes d’escorrentia.
  */
 
+import { useI18n } from "../i18n";
+import type { Messages } from "../i18n/messages";
+
+type C = Messages["components"];
+
 const C = {
   ink: "#1d1d1d",
   muted: "#6f6f6f",
@@ -40,7 +45,7 @@ function TerrainLine({ path, y, x1, x2 }: { path: string; y: number; x1: number;
   );
 }
 
-function CapturePanel() {
+function CapturePanel({ c }: { c: C }) {
   const groundY = 300;
   const ground =
     `M48 ${groundY} C 78 ${groundY - 9}, 100 ${groundY + 8}, 130 ${groundY} ` +
@@ -85,7 +90,7 @@ function CapturePanel() {
         <path d={`M165 201 L165 ${groundY}`} />
       </g>
       <text x="196" y={groundY - 26} className="mi-label" textAnchor="middle">
-        càmera
+        {c.missionIllustrationCamera}
       </text>
 
       {/* Terreny */}
@@ -206,12 +211,15 @@ function RunoffPanel() {
 }
 
 export function MissionIllustration() {
+  const { messages } = useI18n();
+  const c = messages.components;
+
   return (
     <svg
       className="mission-illustration"
       viewBox="0 0 960 420"
       role="img"
-      aria-label="Il·lustració conceptual de la missió secundària: captura d’imatges, reconstrucció del relleu i possibles rutes d’escorrentia."
+      aria-label={c.missionIllustrationAria}
     >
       {/* Fons de fulla */}
       <rect x="0" y="0" width="960" height="420" fill={C.paper} />
@@ -239,7 +247,7 @@ export function MissionIllustration() {
       </g>
 
       {/* Panells */}
-      <CapturePanel />
+      <CapturePanel c={c} />
       <ReconstructionPanel />
       <RunoffPanel />
 
@@ -249,14 +257,14 @@ export function MissionIllustration() {
 
       {/* Etiquetes principals */}
       <g className="mi-title" textAnchor="middle">
-        <text x="165" y="396">Captura d’imatges</text>
-        <text x="480" y="396">Reconstrucció del relleu</text>
-        <text x="795" y="396">Possibles rutes per a inundacions</text>
+        <text x="165" y="396">{c.missionIllustrationCapture}</text>
+        <text x="480" y="396">{c.missionIllustrationReconstruction}</text>
+        <text x="795" y="396">{c.missionIllustrationRunoff}</text>
       </g>
 
       {/* Nota */}
       <text x="930" y="40" textAnchor="end" className="mi-note">
-        Il·lustració conceptual
+        {c.missionIllustrationNote}
       </text>
     </svg>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { navItems } from "../content";
+import { useI18n, LanguageSwitcher } from "../i18n";
 import { Icon } from "./Icons";
 
 type HeaderProps = {
@@ -7,6 +7,8 @@ type HeaderProps = {
 };
 
 export function Header({ activeSection }: HeaderProps) {
+  const { messages } = useI18n();
+  const { navItems, components } = messages;
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -23,7 +25,7 @@ export function Header({ activeSection }: HeaderProps) {
   return (
     <header className="site-header">
       <div className="header-inner container">
-        <a className="brand" href="#inici" aria-label="canceloni.grax, torna a l’inici">
+        <a className="brand" href="#inici" aria-label={components.headerBrandAria}>
           <svg className="brand-symbol" viewBox="0 0 38 38" aria-hidden="true">
             <circle cx="19" cy="19" r="15.5" fill="none" stroke="currentColor" strokeDasharray="2 3" />
             <path d="M14 25V13h10v12Z" fill="currentColor" />
@@ -35,11 +37,11 @@ export function Header({ activeSection }: HeaderProps) {
 
         <span className="brand-separator" aria-hidden="true" />
 
-        <a className="header-school" href="https://agora.xtec.cat/iepallerola/" target="_blank" rel="noopener noreferrer" aria-label="Institut Escola Pallerola">
-          <img src="/images/logo-ie-pallerola.png" alt="Institut Escola Pallerola" width="72" height="72" loading="lazy" />
+        <a className="header-school" href="https://agora.xtec.cat/iepallerola/" target="_blank" rel="noopener noreferrer" aria-label={components.headerSchoolAria}>
+          <img src="/images/logo-ie-pallerola.png" alt={components.headerSchoolAria} width="72" height="72" loading="lazy" />
         </a>
 
-        <nav className="desktop-nav" aria-label="Navegació principal">
+        <nav className="desktop-nav" aria-label={components.headerNavAria}>
           <ul>
             {navItems.filter(({ id }) => id !== "inici" && id !== "contacte").map((item) => (
               <li key={item.id}>
@@ -56,16 +58,18 @@ export function Header({ activeSection }: HeaderProps) {
         </nav>
 
         <a className="header-contact" href="#contacte">
-          Parlem
+          {components.headerContact}
           <Icon name="arrow" size={17} />
         </a>
+
+        <LanguageSwitcher className="header-lang" />
 
         <button
           className="menu-toggle"
           type="button"
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
-          aria-label={menuOpen ? "Tanca el menú" : "Obre el menú"}
+          aria-label={menuOpen ? components.headerMenuClose : components.headerMenuOpen}
           onClick={() => setMenuOpen((open) => !open)}
         >
           <Icon name={menuOpen ? "close" : "menu"} size={25} />
@@ -75,7 +79,7 @@ export function Header({ activeSection }: HeaderProps) {
       <nav
         id="mobile-navigation"
         className={`mobile-nav${menuOpen ? " is-open" : ""}`}
-        aria-label="Navegació mòbil"
+        aria-label={components.headerMobileNavAria}
         hidden={!menuOpen}
       >
         <ul className="container">

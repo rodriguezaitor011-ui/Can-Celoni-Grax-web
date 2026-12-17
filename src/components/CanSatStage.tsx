@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { CanSatVisual } from "./CanSatVisual";
 import type { CanSatSceneController } from "./cansat/createCanSatScene";
+import { useI18n } from "../i18n";
 
 type StageMode = "static" | "loading" | "ready" | "error";
 
@@ -15,6 +16,8 @@ function prefersCompactScene() {
 }
 
 export function CanSatStage() {
+  const { messages } = useI18n();
+  const c = messages.components;
   const viewportRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<CanSatSceneController | null>(null);
   const reducedRef = useRef(prefersReducedMotion());
@@ -114,8 +117,8 @@ export function CanSatStage() {
       ? ""
       : ""
     : compact
-      ? "Alternativa estàtica. El model 3D només es carrega si el demanes."
-      : "S'està preparant el model 3D. Mentrestant es mostra la il·lustració estàtica.";
+      ? c.stageCompactHint
+      : c.stageLoadingHint;
 
   return (
     <figure className={`cansat-stage${mode === "ready" ? " is-ready" : ""}`} aria-labelledby={captionId}>
@@ -128,7 +131,7 @@ export function CanSatStage() {
           className="cansat-viewport"
           tabIndex={mode === "ready" ? 0 : -1}
           aria-hidden={mode !== "ready" ? true : undefined}
-          aria-label="Model conceptual del CanSat. No és una representació tècnica del prototip."
+          aria-label={c.stageViewportAria}
           aria-describedby={hintId}
         />
       </div>
@@ -136,19 +139,19 @@ export function CanSatStage() {
       <div className="cansat-stage__controls">
         {compact && mode !== "ready" && mode !== "loading" && (
           <button type="button" className="button button--ghost cansat-stage__action" onClick={() => setArmed(true)}>
-            Mostra el model 3D
+            {c.stageShow3d}
           </button>
         )}
-        {mode === "loading" && <p className="cansat-stage__status">S'està carregant el model…</p>}
+        {mode === "loading" && <p className="cansat-stage__status">{c.stageLoading}</p>}
         {mode === "error" && (
           <p className="cansat-stage__status" role="status">
-            El model 3D no s'ha pogut carregar. Es manté la il·lustració estàtica.
+            {c.stageError}
           </p>
         )}
         <p id={hintId} className="cansat-stage__hint">{hint}</p>
       </div>
 
-      <figcaption id={captionId}>Il·lustració conceptual · No representa el disseny tècnic del prototip</figcaption>
+      <figcaption id={captionId}>{c.stageCaption}</figcaption>
     </figure>
   );
 }

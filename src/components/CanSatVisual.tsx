@@ -1,8 +1,12 @@
+import { useI18n } from "../i18n";
+
 type CanSatVisualProps = {
   embedded?: boolean;
 };
 
 export function CanSatVisual({ embedded = false }: CanSatVisualProps) {
+  const { messages } = useI18n();
+  const c = messages.components;
   const Tag = embedded ? "div" : "figure";
 
   return (
@@ -10,9 +14,9 @@ export function CanSatVisual({ embedded = false }: CanSatVisualProps) {
       <div className="visual-orbit visual-orbit--outer" aria-hidden="true" />
       <div className="visual-orbit visual-orbit--inner" aria-hidden="true" />
       <span className="visual-coordinate visual-coordinate--top" aria-hidden="true">CANSAT / 01</span>
-      <span className="visual-coordinate visual-coordinate--side" aria-hidden="true">CIÈNCIA A ESCALA</span>
+      <span className="visual-coordinate visual-coordinate--side" aria-hidden="true">{c.visualCoordinate}</span>
       <svg viewBox="0 0 560 610" role="img" aria-labelledby="cansat-illustration-title">
-        <title id="cansat-illustration-title">Il·lustració conceptual d’un CanSat amb paracaigudes</title>
+        <title id="cansat-illustration-title">{c.visualTitle}</title>
         <defs>
           <linearGradient id="canBody" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#f2f2f0" />
@@ -86,7 +90,7 @@ export function CanSatVisual({ embedded = false }: CanSatVisualProps) {
         </g>
       </svg>
       {!embedded && (
-        <figcaption>Il·lustració conceptual · No representa el disseny tècnic del prototip</figcaption>
+        <figcaption>{c.visualCaption}</figcaption>
       )}
     </Tag>
   );

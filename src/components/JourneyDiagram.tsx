@@ -1,13 +1,11 @@
+import { useI18n } from "../i18n";
+import type { Messages } from "../i18n/messages";
+
 type JourneyDiagramProps = {
   stage: number;
 };
 
-const diagramLabels = [
-  "Esquema conceptual del volum de llauna i els subsistemes essencials.",
-  "Esquema conceptual de les quatre variables confirmades del projecte.",
-  "Esquema conceptual del descens amb paracaigudes.",
-  "Esquema conceptual de les quatre variables registrades, sense valors.",
-];
+type C = Messages["components"];
 
 function Guides() {
   return (
@@ -19,7 +17,7 @@ function Guides() {
   );
 }
 
-function FormatDiagram() {
+function FormatDiagram({ c }: { c: C }) {
   return (
     <>
       <Guides />
@@ -39,30 +37,26 @@ function FormatDiagram() {
         <rect x="216" y="340" width="88" height="34" />
       </g>
       <g className="diagram-text diagram-text--small" textAnchor="middle">
-        <text x="260" y="261">ENERGIA</text>
-        <text x="260" y="311">SENSORS</text>
-        <text x="260" y="361">RÀDIO</text>
+        <text x="260" y="261">{c.journeyFormatEnergy}</text>
+        <text x="260" y="311">{c.journeyFormatSensors}</text>
+        <text x="260" y="361">{c.journeyFormatRadio}</text>
       </g>
       <g className="diagram-text diagram-text--dim">
         <path d="M322 257h58" fill="none" stroke="#737373" strokeDasharray="2 4" />
-        <text x="392" y="261">VOLUM DE LLAUNA</text>
+        <text x="392" y="261">{c.journeyFormatVolume}</text>
         <path d="M198 307h-58" fill="none" stroke="#737373" strokeDasharray="2 4" />
-        <text x="128" y="311" textAnchor="end">SUBSISTEMES</text>
+        <text x="128" y="311" textAnchor="end">{c.journeyFormatSubsystems}</text>
       </g>
       <text x="260" y="505" textAnchor="middle" className="diagram-text diagram-text--dim">
-        NO ÉS UN SATÈL·LIT ORBITAL
+        {c.journeyFormatNotOrbital}
       </text>
     </>
   );
 }
 
-function SensorsDiagram() {
-  const rows = [
-    { code: "T", label: "TEMPERATURA", y: 198 },
-    { code: "P", label: "PRESSIÓ", y: 266 },
-    { code: "h", label: "ALTITUD", y: 334 },
-    { code: "GPS", label: "UBICACIÓ", y: 402 },
-  ];
+function SensorsDiagram({ c }: { c: C }) {
+  const yValues = [198, 266, 334, 402];
+  const rows = c.journeySensorRows.map((row, i) => ({ ...row, y: yValues[i] }));
 
   return (
     <>
@@ -76,7 +70,7 @@ function SensorsDiagram() {
       <path d="M192 132v-22M228 132v-22" fill="none" stroke="#d0d0d0" strokeWidth="1.6" />
       <circle cx="210" cy="106" r="3.5" fill="#dedede" />
       <g className="diagram-text diagram-text--dim">
-        <text x="308" y="140">VARIABLES CONFIRMADES</text>
+        <text x="308" y="140">{c.journeyVariablesLabel}</text>
       </g>
       {rows.map((row) => (
         <g key={row.code}>
@@ -96,13 +90,13 @@ function SensorsDiagram() {
         </g>
       ))}
       <text x="260" y="505" textAnchor="middle" className="diagram-text diagram-text--dim">
-        LECTURA CONCEPTUAL DE L’ENTORN
+        {c.journeySensorsBottom}
       </text>
     </>
   );
 }
 
-function DescentDiagram() {
+function DescentDiagram({ c }: { c: C }) {
   return (
     <>
       <Guides />
@@ -118,7 +112,7 @@ function DescentDiagram() {
         <path d="M237 332h46" stroke="#666666" />
       </g>
       <text x="260" y="360" textAnchor="middle" className="diagram-text diagram-text--small">
-        CANSAT
+        {c.journeyDescentCanSat}
       </text>
       <g fill="none" stroke="#adadad" strokeWidth="1.5" strokeDasharray="3 5">
         <path d="M260 398v82" />
@@ -132,19 +126,15 @@ function DescentDiagram() {
         <path d="M64 196c3-8 12-8 15 0 4-7 13-7 16 0M440 330c3-8 12-8 15 0 4-7 13-7 16 0" />
       </g>
       <text x="260" y="545" textAnchor="middle" className="diagram-text diagram-text--dim">
-        MESURA DURANT EL DESCENS
+        {c.journeyDescentBottom}
       </text>
     </>
   );
 }
 
-function DataDiagram() {
-  const rows = [
-    { code: "T", label: "TEMPERATURA", y: 190 },
-    { code: "P", label: "PRESSIÓ", y: 258 },
-    { code: "H", label: "ALTITUD", y: 326 },
-    { code: "GPS", label: "UBICACIÓ", y: 394 },
-  ];
+function DataDiagram({ c }: { c: C }) {
+  const yValues = [190, 258, 326, 394];
+  const rows = c.journeyDataRows.map((row, i) => ({ ...row, y: yValues[i] }));
 
   return (
     <>
@@ -160,7 +150,7 @@ function DataDiagram() {
         <path d="M156 118c27 18 27 50 0 68" />
       </g>
       <g className="diagram-text diagram-text--dim">
-        <text x="262" y="140">4 VARIABLES CONFIRMADES</text>
+        <text x="262" y="140">{c.journeyDataLabel}</text>
       </g>
       {rows.map((row) => (
         <g key={row.code}>
@@ -184,18 +174,20 @@ function DataDiagram() {
         <rect x="170" y="456" width="180" height="34" />
       </g>
       <text x="260" y="478" textAnchor="middle" className="diagram-text diagram-text--dim">
-        SENSE VALORS PUBLICATS
+        {c.journeyDataBottom}
       </text>
     </>
   );
 }
 
 export function JourneyDiagram({ stage }: JourneyDiagramProps) {
+  const { messages } = useI18n();
+  const c = messages.components;
   const content = [
-    <FormatDiagram key="format" />,
-    <SensorsDiagram key="sensors" />,
-    <DescentDiagram key="descent" />,
-    <DataDiagram key="data" />,
+    <FormatDiagram key="format" c={c} />,
+    <SensorsDiagram key="sensors" c={c} />,
+    <DescentDiagram key="descent" c={c} />,
+    <DataDiagram key="data" c={c} />,
   ];
   const safeStage = Math.min(Math.max(stage, 0), content.length - 1);
 
@@ -204,7 +196,7 @@ export function JourneyDiagram({ stage }: JourneyDiagramProps) {
       className="journey-diagram"
       viewBox="0 0 520 560"
       role="img"
-      aria-label={diagramLabels[safeStage]}
+      aria-label={c.journeyDiagramLabels[safeStage]}
     >
       {content[safeStage]}
     </svg>
